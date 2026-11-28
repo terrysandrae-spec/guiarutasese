@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta SESE</title>
+<meta name="description" content="Tu sustentación exitosa, paso a paso, desde hoy. Método SESE · Tesis con Sandra">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>try{tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{tq:'#1B9C9C',tqd:'#127373',gold:'#F5A623',navy:'#16324F',cream:'#FFF8E7',mint:'#E8F5F3'}}}}}catch(e){}</script>
+<style>
+/* VOICE: Sandra al lado, cálida y clara, como quien ya corrió esta carrera contigo
+   IDEA: el dorsal y el mapa de una maratón: ruta con 3 estaciones y meta
+   PICTURE: el camino de la maratón que se va llenando con tu avance
+   COLOUR and TYPE: crema y blanco, turquesa dominante, navy para texto, dorado de acento; Baloo 2 + Nunito
+   LAYOUT: app móvil de una columna, menú inferior fijo, tarjetas blancas con borde dorado suave */
+:root{color-scheme:light;--tq:#1B9C9C;--tqd:#127373;--gold:#F5A623;--navy:#16324F;--cream:#FFF8E7;--mint:#E8F5F3;--gb:#EED9AE;--soft:#4B6177;--gl:#FDEFD3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--cream);color:var(--navy);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.t{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;color:var(--navy);text-wrap:balance}
+p{margin:.45em 0}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.app{max-width:560px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:160px}
+.screen{display:none;padding:14px 16px 0}
+.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.logo{font:800 20px "Baloo 2";color:var(--tqd);display:flex;align-items:center;gap:6px}
+.tl-l{display:flex;align-items:center;gap:8px}
+.home{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:4px 12px 4px 9px;border-radius:999px;border:1.5px solid var(--gb);background:#fff;color:var(--tqd);font:800 13px Nunito;cursor:pointer}
+.home:hover{background:var(--mint)}
+@media(max-width:370px){.logo{font-size:17px}}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--gold);display:inline-block}
+.card{background:#fff;border:1.5px solid var(--gb);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 8px 20px -14px rgba(22,50,79,.35)}
+.card.mint{background:var(--mint);border-color:#cfe9e4}
+.card.navy{background:var(--navy);border-color:var(--navy);color:#fff}
+.card.navy h2,.card.navy h3{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--mint);color:var(--tqd);white-space:nowrap}
+.pill.g{background:var(--gl);color:#7a4f00}
+.pill.n{background:var(--navy);color:#fff}
+.num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--navy);font:800 15px/31px "Baloo 2";text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;border:0;background:var(--tq);color:#fff;font:800 16px Nunito;cursor:pointer;text-decoration:none;transition:transform .15s,background .2s;text-align:center}
+.btn:hover{background:var(--tqd)}.btn:active{transform:scale(.97)}
+.btn.w{width:100%}
+.btn.ghost{background:#fff;color:var(--tqd);box-shadow:inset 0 0 0 2px var(--tq)}
+.btn.ghost:hover{background:var(--mint)}
+.btn.gold{background:var(--gold);color:var(--navy)}
+.btn.gold:hover{background:#e8961a}
+.btn.sm{min-height:40px;padding:6px 16px;font-size:14px}
+.btn.link{background:none;color:var(--tqd);padding:6px 4px;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.kick{font-weight:900;color:var(--tq);font-size:14px;margin:0 0 2px}
+.h1{font-size:clamp(30px,8vw,40px)}
+.h2{font-size:clamp(25px,6.5vw,30px);margin:2px 0 4px}
+.h3{font-size:20px;margin:0 0 6px}
+.lead{color:var(--soft);margin:6px 0 0}
+.muted{color:var(--soft);font-size:14px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.stack>*+*{margin-top:10px}
+.sec-h{display:flex;gap:10px;align-items:center;margin:26px 0 4px}
+.sec-h .h3{margin:0}
+.aha{position:relative;background:linear-gradient(135deg,#fff 0%,var(--gl) 100%);border:1.5px solid var(--gold)}
+.aha .tag{position:absolute;top:-13px;left:16px;background:var(--gold);color:var(--navy);font:800 13px "Baloo 2";padding:3px 12px;border-radius:999px}
+.say{font-weight:800;color:var(--tqd)}
+.quote{font:700 21px/1.25 "Baloo 2";color:var(--navy);margin:0}
+/* hero blobs */
+.hero{position:relative;padding:8px 0 4px;isolation:isolate}
+.blob{position:absolute;border-radius:50%;filter:blur(36px);opacity:.55;z-index:-1;animation:float 12s ease-in-out infinite}
+.b1{width:220px;height:220px;background:#bfe7e3;top:-30px;right:-60px}
+.b2{width:180px;height:180px;background:#fde2ad;top:180px;left:-70px;animation-delay:-4s}
+@keyframes float{50%{transform:translate(14px,18px) scale(1.06)}}
+.avatar{width:64px;height:64px;border-radius:50%;flex:none;background:var(--tq);color:#fff;font:800 28px/64px "Baloo 2";text-align:center;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.road{width:100%;height:auto;display:block}
+.road text{font:800 12px Nunito;fill:var(--navy)}
+input[type=text],input[type=date],textarea{width:100%;border:1.5px solid var(--gb);border-radius:14px;padding:12px 14px;font-size:16px;background:#fff;color:var(--navy)}
+textarea{resize:vertical;min-height:84px;line-height:1.45}
+input:focus,textarea:focus{outline:none;border-color:var(--tq);box-shadow:0 0 0 3px #1b9c9c33}
+label.f{display:block;font-weight:800;font-size:14px;margin:12px 0 6px}
+/* diagnosis */
+.prog{height:10px;border-radius:99px;background:#f1e3c4;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),var(--gold));border-radius:99px;transition:width .4s}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--gb);border-radius:18px;padding:14px 16px;margin:10px 0;cursor:pointer;font-weight:700;min-height:56px;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--tq)}
+.opt:active{transform:scale(.99)}
+.opt .dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #c9b48a;display:grid;place-items:center}
+.opt.multi .dot{border-radius:7px}
+.opt.sel{border-color:var(--tq);background:var(--mint)}
+.opt.sel .dot{background:var(--tq);border-color:var(--tq)}
+.opt.sel .dot::after{content:"";width:8px;height:8px;border-radius:2px;background:#fff}
+/* tasks */
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px dashed #eadcbd}
+.task:first-of-type{border-top:0}
+.chk{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--tq);background:#fff;cursor:pointer;display:grid;place-items:center;padding:0;margin-top:1px;transition:background .15s}
+.chk svg{opacity:0;transition:opacity .15s}
+.chk.on{background:var(--tq)}.chk.on svg{opacity:1}
+.task .tx{flex:1}
+.task.done .tx b{color:#7f93a6;text-decoration:line-through;text-decoration-color:#9fc9c4}
+.task .meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--soft);margin-top:2px}
+.task .meta a,.task .meta button{color:var(--tqd);font-weight:800;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px;font-size:13px}
+.daycard .dh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.daycard.today{border:2px solid var(--tq);box-shadow:0 10px 26px -14px rgba(27,156,156,.6)}
+.daycard.past{opacity:.92}
+.bar{height:12px;border-radius:99px;background:#f1e3c4;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--tq);border-radius:99px;transition:width .5s}
+/* need card */
+.nc{margin-top:12px;border-radius:16px;background:var(--mint);padding:4px 14px}
+.nc-row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0}
+.nc-row+.nc-row{border-top:1px solid #cfe7e2}
+.nc-q{font-size:12px;font-weight:900;color:var(--tqd)}
+.nc-row b{display:block;font-size:14px;line-height:1.3}
+.nc-row p{margin:2px 0 0;font-size:13px;color:var(--soft);line-height:1.35}
+.nc-row .btn{flex:none}
+@media(max-width:400px){.nc-row{flex-direction:column;align-items:stretch}.nc-row .btn{width:100%}}
+/* tool cards (acompañamos) */
+.tool{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-top:1px dashed #eadcbd}
+.tool:first-of-type{border-top:0;padding-top:4px}
+.tool b{font-size:16px;line-height:1.3}
+.tool p{margin:0;color:var(--soft);font-size:14px}
+.tool .btn{align-self:flex-start}
+/* chain */
+.chain{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:6px;align-items:stretch;margin:12px 0}
+.chain .node{border-radius:14px;padding:10px 8px;text-align:center;font-weight:800;font-size:14px;line-height:1.25;display:flex;flex-direction:column;justify-content:center;transition:background .35s,color .35s}
+.chain .node small{display:block;font-size:11px;font-weight:700;opacity:.8;margin-bottom:3px}
+.chain .ar{align-self:center;color:var(--gold);font-weight:900}
+.chain.neg .node{background:#EEF1F4;color:#536476}
+.chain.pos .node{background:var(--mint);color:var(--tqd)}
+/* stairs */
+.stairs{display:flex;flex-direction:column-reverse;gap:6px;margin-top:10px}
+.stair{display:flex;align-items:center;gap:10px;border:1.5px solid var(--gb);background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;font-weight:700;text-align:left;transition:all .25s;min-height:44px}
+.stair .ck{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:13px;color:#fff}
+.stair.on{background:var(--gl);border-color:var(--gold)}
+.stair.on .ck{background:var(--gold)}
+.stair.top{background:var(--navy);color:#fff;border-color:var(--navy);cursor:default}
+.stair.top .ck{border-color:#fff}
+/* beliefs */
+.belief{width:100%;text-align:left;background:#fff;border:1.5px solid var(--gb);border-radius:16px;padding:14px;margin:10px 0;cursor:pointer}
+.belief .bq{font:700 18px/1.2 "Baloo 2";display:flex;justify-content:space-between;gap:10px}
+.belief .bq span:last-child{color:var(--tq);font-size:22px;transition:transform .25s}
+.belief .ba{display:none;margin-top:8px;color:var(--soft);font-size:15px}
+.belief.open{border-color:var(--tq);background:#fbfefe}
+.belief.open .ba{display:block;animation:in .3s ease}
+.belief.open .bq span:last-child{transform:rotate(45deg)}
+/* tabs */
+.tabs{display:flex;gap:6px;background:#f6ead0;border-radius:999px;padding:4px;margin:10px 0}
+.tabs button{flex:1;border:0;border-radius:999px;padding:9px 8px;background:none;font-weight:800;cursor:pointer;color:var(--soft);min-height:42px}
+.tabs button.on{background:#fff;color:var(--tqd);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.model{background:var(--mint);border-radius:14px;padding:12px 14px;font-size:15px}
+.model .ml{font-size:12px;font-weight:900;color:var(--tqd);margin-bottom:2px}
+/* practice */
+.qbox{background:var(--navy);color:#fff;border-radius:20px;padding:18px;text-align:center}
+.qbox .qpart{font-size:12px;font-weight:800;color:#9fe0da}
+.qbox .qt{font:700 22px/1.2 "Baloo 2";color:#fff;margin:8px 0 12px;min-height:54px}
+.timer{position:relative;width:110px;height:110px;margin:6px auto}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer .tn{position:absolute;inset:0;display:grid;place-items:center;font:800 28px "Baloo 2";color:#fff}
+.hint{background:#ffffff14;border-radius:12px;padding:10px;margin-top:10px;font-size:14px;text-align:left;color:#e6f2f5}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1.5px solid var(--gb);background:#fff;border-radius:999px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--tq);border-color:var(--tq);color:#fff}
+/* breathing */
+.breath{display:grid;place-items:center;height:230px;position:relative}
+.breath .c{width:90px;height:90px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd3cc,var(--tq));box-shadow:0 0 0 14px #1b9c9c1f,0 0 0 28px #1b9c9c12;transition:transform 4s ease-in-out}
+.breath .lbl{position:absolute;font:800 20px "Baloo 2";color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.2)}
+/* chart */
+.cmp{display:grid;gap:16px;margin-top:10px}
+.cmp .lab{font-weight:800;font-size:14px;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:96px;border-bottom:2px solid #e9dcbf}
+.bars i{display:block;border-radius:8px 8px 3px 3px;height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.bars.a i{background:#c9d3dd}
+.bars.b i{background:var(--tq)}
+.days7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;font-size:11px;color:var(--soft);text-align:center;margin-top:4px}
+/* accordion */
+.acc{border-top:1px dashed #eadcbd}
+.acc:first-of-type{border-top:0}
+.acc>button{width:100%;display:flex;align-items:center;gap:12px;background:none;border:0;padding:12px 0;cursor:pointer;text-align:left;min-height:52px}
+.acc>button b{flex:1;font-size:16px}
+.acc .ic{flex:none;width:38px;height:38px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--tqd)}
+.acc .pl{color:var(--tq);font-size:22px;font-weight:800;transition:transform .2s}
+.acc .body{display:none;padding:0 0 12px 50px;color:var(--soft);font-size:15px}
+.acc.open .body{display:block}
+.acc.open .pl{transform:rotate(45deg)}
+.acc ul,.clist{margin:4px 0;padding-left:18px}
+/* checklist */
+.cl{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer;font-weight:600}
+.cl input{position:absolute;opacity:0;pointer-events:none}
+.cl .bx{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid var(--tq);display:grid;place-items:center;background:#fff}
+.cl .bx svg{opacity:0}
+.cl input:checked+.bx{background:var(--tq)}.cl input:checked+.bx svg{opacity:1}
+.cl input:focus-visible+.bx{outline:3px solid var(--gold);outline-offset:2px}
+.cl input:checked~span{color:#7f93a6}
+.clgroup{font:800 15px "Baloo 2";color:var(--tqd);margin:12px 0 0}
+/* timeline */
+.tl{position:relative;padding-left:26px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:3px;background:linear-gradient(var(--gold),var(--tq));border-radius:3px}
+.tl .st{position:relative;margin-bottom:14px}
+.tl .st::before{content:"";position:absolute;left:-23px;top:4px;width:15px;height:15px;border-radius:50%;background:#fff;border:3px solid var(--gold)}
+.tl .st h4{margin:0;font:800 17px "Baloo 2";color:var(--navy)}
+/* nav */
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fffdf8;border-top:1.5px solid var(--gb);z-index:30;padding-bottom:env(safe-area-inset-bottom);display:none}
+.nav.show{display:block}
+.nav .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px;margin:0 auto}
+.nav button{background:none;border:0;padding:8px 2px 9px;font:800 11px Nunito;color:#7d8fa1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;min-height:58px}
+.nav button svg{width:24px;height:24px}
+.nav button.on{color:var(--tqd)}
+.nav button.on svg{background:var(--mint);border-radius:10px;padding:2px;width:32px;margin:-1px 0}
+.wa-foot{margin:28px 16px 0;padding:20px 18px;background:#fff;border:1.5px solid var(--gb);border-radius:22px;text-align:center}
+.wa-old{position:fixed;z-index:31;right:max(12px,calc(50% - 268px));bottom:72px;display:flex;align-items:center;gap:8px;background:var(--tqd);color:#fff;text-decoration:none;font-weight:800;font-size:14px;padding:10px 16px 10px 12px;border-radius:999px;box-shadow:0 10px 24px -8px rgba(18,115,115,.7)}
+.wa.low{bottom:20px}
+.wa svg{width:22px;height:22px}
+.toast{position:fixed;left:50%;bottom:84px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:16px;font-weight:700;font-size:15px;opacity:0;pointer-events:none;transition:all .3s;z-index:50;width:max-content;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(22,50,79,.45);display:none;place-items:center;z-index:60;padding:20px}
+.modal.on{display:grid}
+.modal .card{max-width:420px;width:100%}
+.loading{position:fixed;inset:0;background:var(--cream);display:none;place-items:center;z-index:70;text-align:center;padding:20px}
+.loading.on{display:grid}
+.runner{width:56px;height:56px;border-radius:50%;background:var(--gold);margin:0 auto 14px;animation:bounce .6s ease-in-out infinite alternate}
+@keyframes bounce{to{transform:translateY(-14px)}}
+.station{display:flex;gap:12px;align-items:center;cursor:pointer;width:100%;text-align:left}
+.station .si{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:800 22px "Baloo 2"}
+.ministat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.ministat div{background:#fff;border-radius:16px;padding:10px 12px;border:1.5px solid var(--gb)}
+.ministat b{display:block;font:800 26px/1 "Baloo 2";color:var(--tqd)}
+.ministat span{font-size:13px;color:var(--soft)}
+.copy{font-size:13px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(min-width:700px){.app{padding-top:18px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+<!-- ============ 1. BIENVENIDA ============ -->
+<section class="screen" id="s-welcome">
+  <div class="hero">
+    <span class="blob b1"></span><span class="blob b2"></span>
+    <div class="top"><span class="logo"><i></i>Ruta SESE</span><span class="pill g">Método SESE</span></div>
+    <div class="row" style="align-items:center;margin-top:14px">
+      <div class="avatar" id="avatar">S</div>
+      <div><p class="kick" style="margin:0">Hola, soy Sandra</p><p class="muted" style="margin:0">Más de 10 años acompañando a tesistas hasta su sustentación</p></div>
+    </div>
+    <h1 class="h1" style="margin-top:18px">Tu sustentación exitosa, paso a paso, desde hoy</h1>
+    <div style="margin:14px -6px 0" id="w-road"></div>
+    <div class="card">
+      <p style="margin-top:0">Sé lo que se siente: quieres prepararte, pero no sabes por dónde empezar… y terminas leyendo tu tesis una y otra vez.</p>
+      <p>Aquí no vas a leerla 10 veces. Vas a saber <b>exactamente qué hacer cada día</b> hasta tu sustentación.</p>
+      <p class="muted" style="margin-bottom:0">Respondes 5 preguntas (1 minuto) y te armo tu ruta.</p>
+    </div>
+    <label class="f" for="w-name">¿Cómo te llamas? <span class="muted">(opcional)</span></label>
+    <input type="text" id="w-name" placeholder="Tu nombre" autocomplete="given-name" maxlength="30">
+    <div class="stack" style="margin-top:16px" id="w-btns"></div>
+  </div>
+</section>
+
+<!-- ============ 2. DIAGNÓSTICO ============ -->
+<section class="screen" id="s-diag"></section>
+
+<!-- ============ 3. TU RUTA ============ -->
+<section class="screen" id="s-ruta"></section>
+
+<!-- ============ 4. MÉTODO SESE ============ -->
+<section class="screen" id="s-metodo">
+  <div class="top"><span class="tl-l"><button class="home" data-nav="welcome" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Inicio</button><span class="logo"><i></i>Ruta SESE</span></span><button class="btn link" data-go="ruta">← Mi ruta</button></div>
+  <p class="kick">El Método SESE</p>
+  <h2 class="h2">Sistema Estratégico para Asegurar una Sustentación Exitosa</h2>
+  <div class="card aha" style="margin-top:22px"><span class="tag">La idea central</span>
+    <p class="quote">«Nadie corre una maratón entrenando la noche anterior».</p>
+  </div>
+  <div class="card">
+    <p style="margin-top:0">Piensa en alguien que corre una maratón. No llega a la meta solo por tener buenas piernas. Necesita tres cosas: <b>la mentalidad</b> (creer que puede y no rendirse en el kilómetro 30), <b>el entrenamiento</b> (correr muchas veces antes del día) y <b>el equipo</b> (zapatillas probadas, agua y descanso).</p>
+    <p>Tu sustentación funciona igual. Si te falta una de las tres, se nota en la carrera. <span class="say">¿Ves?</span> Por eso el método tiene 3 pasos, en este orden.</p>
+  </div>
+  <div id="m-road"></div>
+  <div class="stack" id="m-stations"></div>
+  <div class="card mint" style="text-align:center">
+    <p class="quote" style="font-size:19px">Sustentación exitosa desde el día 1</p>
+    <p class="muted" style="margin-bottom:0">Comprende, no memorices. Cada día un poco, y llegas con calma.</p>
+  </div>
+</section>
+
+<!-- ============ 5. PASO 1 · MENTALIDAD ============ -->
+<section class="screen" id="s-mente">
+  <div class="top"><span class="tl-l"><button class="home" data-nav="welcome" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Inicio</button><span class="logo"><i></i>Ruta SESE</span></span><span class="pill g">Paso 1 de 3</span></div>
+  <p class="kick">Paso 1 · Mentalidad</p>
+  <h2 class="h2">En lo que te enfocas, se expande</h2>
+  <p class="lead">Antes de estudiar más, toca ordenar tu mentalidad. Es la primera estación de tu maratón.</p>
+
+  <div class="card">
+    <h3 class="h3">Las zapatillas rojas</h3>
+    <p>Imagina que te compras unas zapatillas rojas. Al día siguiente sales a la calle y… ¡las ves por todas partes! ¿Antes no existían? Claro que sí. Lo que cambió es que tu mente empezó a buscarlas.</p>
+    <p>Eso mismo pasa con tu sustentación. Si te repites «me voy a quedar en blanco», tu mente se pone a buscar pruebas: olvidas una palabra y piensas «ya empezó».</p>
+    <p><span class="say">¿Ves?</span> En lo que te enfocas, se expande. Por eso el primer paso es elegir en qué te enfocas.</p>
+  </div>
+
+  <div class="sec-h"><span class="num">1</span><h3 class="h3">La cadena que lo decide todo</h3></div>
+  <div class="card">
+    <p style="margin-top:0">Lo que piensas → lo que sientes → lo que haces. Toca el botón y mira qué cambia cuando cambias solo el primer eslabón.</p>
+    <div class="chain neg" id="chain">
+      <div class="node"><small>Piensas</small><span data-c="0">«Me voy a quedar en blanco»</span></div><span class="ar">→</span>
+      <div class="node"><small>Sientes</small><span data-c="1">Nervios</span></div><span class="ar">→</span>
+      <div class="node"><small>Haces</small><span data-c="2">Te bloqueas</span></div>
+    </div>
+    <button class="btn w" id="chain-btn">Cambia el pensamiento</button>
+  </div>
+
+  <div class="sec-h"><span class="num">2</span><h3 class="h3">Mira todo lo que ya hiciste</h3></div>
+  <div class="card">
+    <p style="margin-top:0">Toca cada escalón que ya subiste. Sin apuro.</p>
+    <div class="stairs" id="stairs"></div>
+    <p id="stairs-msg" class="say" style="display:none;margin-bottom:0">¿Viste todo lo que ya hiciste? Sustentar es solo el último escalón. Y llegas con todo lo anterior a tu favor.</p>
+  </div>
+
+  <div class="card aha" style="margin-top:26px"><span class="tag">Momento ajá</span>
+    <p style="margin-top:6px;font-weight:800">¿Quién conoce mejor tu tesis?</p>
+    <div class="chips" id="who">
+      <button class="chip" data-who>El jurado</button><button class="chip" data-who>Tu asesor</button><button class="chip" data-who>Tú</button>
+    </div>
+    <div id="who-ans" style="display:none">
+      <p class="quote">Nadie conoce tu tesis mejor que tú.</p>
+      <p>El jurado la leyó unos días. Tú viviste con ella meses: elegiste cada palabra, cada antecedente, cada dato. Lo que falta no es saber más, es <b>entrenar cómo lo dices</b>.</p>
+    </div>
+  </div>
+
+  <div class="sec-h" id="a-creencias"><span class="num">3</span><h3 class="h3">Creencias que se cambian</h3></div>
+  <p class="muted" style="margin:0">Toca cada una para ver qué pasa en realidad.</p>
+  <div id="beliefs"></div>
+
+  <div class="sec-h" id="a-hoja"><span class="num">4</span><h3 class="h3">Ejercicio: Mi hoja ganadora</h3></div>
+  <div class="card">
+    <p style="margin-top:0" id="q5msg"></p>
+    <label class="f" for="h1">3 cosas que lograste para llegar hasta aquí</label>
+    <input type="text" id="h1" data-hoja="l1" placeholder="Ej.: Recolecté los datos de 120 colaboradores">
+    <input type="text" id="h2" data-hoja="l2" placeholder="Ej.: Levanté todas las observaciones de mi asesor" style="margin-top:8px">
+    <input type="text" id="h3" data-hoja="l3" placeholder="Ej.: Terminé mis resultados aunque trabajo" style="margin-top:8px">
+    <label class="f" for="h4">Mi tesis trata de…</label>
+    <textarea id="h4" data-hoja="trata" placeholder="Ej.: …cómo el teletrabajo se relaciona con la productividad de los colaboradores de empresas de servicios de Lima."></textarea>
+    <p class="muted" style="margin-bottom:0">Se guarda sola en este navegador.</p>
+  </div>
+  <div class="card navy" id="hoja-out"></div>
+  <div class="card"><h3 class="h3">¿Quieres ir más rápido?</h3><div id="nc-mente"></div></div>
+  <button class="btn w" data-go="entreno">Siguiente: Paso 2 · Entrenamiento →</button>
+</section>
+
+<!-- ============ 6. PASO 2 · ENTRENAMIENTO ============ -->
+<section class="screen" id="s-entreno">
+  <div class="top"><span class="tl-l"><button class="home" data-nav="welcome" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Inicio</button><span class="logo"><i></i>Ruta SESE</span></span><span class="pill g">Paso 2 de 3</span></div>
+  <p class="kick">Paso 2 · Entrenamiento</p>
+  <h2 class="h2">Maneja, no seas copiloto</h2>
+  <p class="lead">Aquí se gana la carrera: respondiendo, no releyendo.</p>
+
+  <div class="card">
+    <h3 class="h3">El copiloto</h3>
+    <p>¿Te ha pasado que vas de copiloto 10 veces al mismo lugar y conoces el camino… hasta que te toca manejar? De pronto no sabes en qué esquina voltear. Conocías el paisaje, pero nunca tomaste las decisiones.</p>
+    <p>Eso pasa cuando lees tu tesis 10 veces: la reconoces, pero cuando el jurado pregunta, no sabes cómo llegar a la respuesta.</p>
+    <p><span class="say">¿Ves?</span> Leer tu tesis es ir de copiloto. Responder en voz alta es manejar. Tu entrenamiento es manejar.</p>
+  </div>
+
+  <div class="card" id="a-base">
+    <div class="tabs" role="tablist"><button class="on" data-tab="base">La base</button><button data-tab="final">La recta final</button></div>
+    <div data-pane="base">
+      <p class="muted" style="margin-top:0">Antes de tener fecha (o apenas la tienes).</p>
+      <div class="row task" style="border:0"><span class="num">1</span><div><b>Tu tesis en 3 frases</b><p class="muted" style="margin:2px 0 0">Qué problema viste, qué hiciste para estudiarlo y qué encontraste. Si cabe en 3 frases, la entiendes.</p></div></div>
+      <div class="row task"><span class="num">2</span><div><b>Estudia con preguntas, no de corrido</b><p class="muted" style="margin:2px 0 0">Toma una parte (por ejemplo, tu metodología), conviértela en preguntas y respóndelas sin mirar. Comprende, no memorices.</p></div></div>
+      <div class="row task"><span class="num">3</span><div><b>Practica en voz alta cada día</b><p class="muted" style="margin:2px 0 0">Las preguntas del jurado, todas, en voz alta. Todos los días, no solo al final.</p></div></div>
+    </div>
+    <div data-pane="final" hidden>
+      <p class="muted" style="margin-top:0">Cuando ya tienes fecha.</p>
+      <div class="row task" style="border:0"><span class="num">1</span><div><b>Tu inicio y tu cierre</b><p class="muted" style="margin:2px 0 0">3 frases cada uno. Si arrancas y terminas firme, el medio fluye.</p></div></div>
+      <div class="row task"><span class="num">2</span><div><b>Tu banco de preguntas por partes</b><p class="muted" style="margin:2px 0 0">Planteamiento, marco teórico, metodología, resultados y conclusiones. Lo practicas completo, en voz alta, cada día.</p></div></div>
+      <div class="row task"><span class="num">3</span><div><b>La pregunta inesperada</b><p class="muted" style="margin:2px 0 0">El jurado puede preguntarte algo que no esperabas, para ver cómo piensas bajo presión. Eso también se entrena.</p></div></div>
+      <div class="row task"><span class="num">4</span><div><b>El ensayo general</b><p class="muted" style="margin:2px 0 0">De pie, con cronómetro y con el tiempo exacto que te dan.</p></div></div>
+    </div>
+  </div>
+
+  <div class="sec-h" id="a-frases"><span class="num">1</span><h3 class="h3">Ejercicio: Mi tesis en 3 frases</h3></div>
+  <div class="card">
+    <div class="model"><div class="ml">Ejemplo modelo</div>«Vi que muchas empresas de servicios de Lima pasaron al teletrabajo y no sabían si eso afectaba la productividad. Por eso estudié la relación entre el teletrabajo y la productividad laboral de sus colaboradores. Y encontré que existe una relación positiva y significativa entre ambas variables.»</div>
+    <label class="f" for="f1">1. ¿Qué problema viste?</label>
+    <textarea id="f1" data-fr="p" placeholder="Vi que…"></textarea>
+    <label class="f" for="f2">2. ¿Qué hiciste para estudiarlo?</label>
+    <textarea id="f2" data-fr="h" placeholder="Por eso estudié…"></textarea>
+    <label class="f" for="f3">3. ¿Qué encontraste?</label>
+    <textarea id="f3" data-fr="e" placeholder="Y encontré que…"></textarea>
+    <div id="fr-out"></div>
+  </div>
+
+  <div class="sec-h" id="a-inicio"><span class="num">2</span><h3 class="h3">Tu inicio y tu cierre</h3></div>
+  <div class="card">
+    <p style="margin-top:0">El inicio le dice al jurado «sé de qué hablo». El cierre le dice «sé lo que encontré y para qué sirve». Mira el modelo con la misma tesis de ejemplo:</p>
+    <div class="model"><div class="ml">Inicio en 3 frases</div>«Buenos días, señores miembros del jurado. Mi nombre es Ana Torres y hoy les presento mi investigación sobre el teletrabajo y la productividad laboral en colaboradores de empresas de servicios de Lima. En los próximos minutos les contaré qué problema vi, cómo lo estudié y qué encontré.»</div>
+    <div class="model" style="margin-top:10px"><div class="ml">Cierre en 3 frases</div>«En conclusión, mi investigación demostró que existe una relación positiva y significativa entre el teletrabajo y la productividad laboral. Esto permite a las empresas de servicios decidir sobre el trabajo remoto con evidencia. Muchas gracias por su atención; quedo atenta a sus preguntas.»</div>
+    <p class="muted" style="margin-bottom:0">Escríbelos con tu tesis y dilos en voz alta hasta que salgan sin leer.</p>
+  </div>
+
+  <div class="sec-h" id="a-practica"><span class="num">3</span><h3 class="h3">Practicar en voz alta</h3></div>
+  <div class="card">
+    <p style="margin-top:0">Una pregunta a la vez, con 1 minuto para responder <b>en voz alta</b>. Elige una parte o practica todas.</p>
+    <div class="chips" id="p-parts"></div>
+    <div class="qbox">
+      <div class="qpart" id="p-part"></div>
+      <div class="qt" id="p-q"></div>
+      <div class="timer"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="#ffffff22" stroke-width="10"/><circle id="p-ring" cx="60" cy="60" r="52" fill="none" stroke="#F5A623" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="tn" id="p-t">1:00</div></div>
+      <div class="row" style="justify-content:center;flex-wrap:wrap;gap:8px">
+        <button class="btn gold sm" id="p-start">Empezar</button>
+        <button class="btn sm" id="p-next" style="background:#ffffff22">Siguiente →</button>
+        <button class="btn sm" id="p-hint" style="background:none;box-shadow:inset 0 0 0 2px #ffffff55">Pista</button>
+      </div>
+      <div class="hint" id="p-hintbox" hidden></div>
+    </div>
+    <p class="muted" id="p-count" style="text-align:center"></p>
+    <p class="muted" style="margin-bottom:0">El jurado puede preguntar algo que no está aquí. Estas son la base; para más preguntas con respuestas, mira las herramientas de abajo.</p>
+  </div>
+
+  <div class="sec-h" id="a-inesperada"><span class="num">4</span><h3 class="h3">La pregunta inesperada</h3></div>
+  <div class="card">
+    <p style="margin-top:0">Si te sale una pregunta que no esperabas, no corres: <b>caminas en 3 pasos</b>.</p>
+    <div class="row task" style="border:0"><span class="num">1</span><div><b>Pausa</b><p class="muted" style="margin:2px 0 0">Respira. Dos segundos de silencio se ven como seguridad, no como duda.</p></div></div>
+    <div class="row task"><span class="num">2</span><div><b>Repítela con tus palabras</b><p class="muted" style="margin:2px 0 0">«Si entiendo bien, me pregunta por qué elegí esa muestra…». Ganas tiempo y confirmas.</p></div></div>
+    <div class="row task"><span class="num">3</span><div><b>Responde desde tu estudio</b><p class="muted" style="margin:2px 0 0">Vuelve a lo que sí hiciste: tu problema, tu metodología, tus resultados.</p></div></div>
+    <div class="model" style="margin-top:8px"><div class="ml">Si de verdad no lo investigaste</div>«Esa parte no la abordé porque mi investigación se centró en la relación entre el teletrabajo y la productividad laboral; sin embargo, sería un tema valioso para futuras investigaciones.»</div>
+  </div>
+
+  <div class="sec-h" id="a-diapos"><span class="num">5</span><h3 class="h3">Reglas para tus diapositivas</h3></div>
+  <div class="card">
+    <ul class="clist">
+      <li><b>Una idea por lámina.</b> Si tiene dos ideas, son dos láminas.</li>
+      <li><b>Frases cortas, no párrafos.</b> La lámina acompaña; quien explica eres tú.</li>
+      <li><b>Un gráfico antes que una tabla larga</b> para tus resultados.</li>
+      <li><b>Un título que diga la idea</b>, por ejemplo «Relación positiva entre teletrabajo y productividad» en vez de «Resultados».</li>
+      <li><b>Letra grande</b>, que se lea desde el fondo de la sala.</li>
+    </ul>
+  </div>
+
+  <div class="sec-h" id="a-ensayo"><span class="num">6</span><h3 class="h3">El ensayo general</h3></div>
+  <div class="card">
+    <p style="margin-top:0">Es tu carrera de prueba. Hazlo como si fuera el día:</p>
+    <ul class="clist">
+      <li>De pie, con la ropa que vas a usar.</li>
+      <li>Con cronómetro y el tiempo exacto que te dan.</li>
+      <li>Con alguien que te haga preguntas al final.</li>
+      <li>Grábate y escúchate una vez: ritmo, pausas y mirada.</li>
+    </ul>
+  </div>
+  <div class="card"><h3 class="h3">¿Quieres ir más rápido?</h3><div id="nc-entreno"></div></div>
+  <button class="btn w" data-go="equipo">Siguiente: Paso 3 · Equipo →</button>
+</section>
+
+<!-- ============ 7. PASO 3 · EQUIPO ============ -->
+<section class="screen" id="s-equipo">
+  <div class="top"><span class="tl-l"><button class="home" data-nav="welcome" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Inicio</button><span class="logo"><i></i>Ruta SESE</span></span><span class="pill g">Paso 3 de 3</span></div>
+  <p class="kick">Paso 3 · Equipo</p>
+  <h2 class="h2">Todo lo que llevas y cuidas</h2>
+  <p class="lead">La última estación antes de la meta.</p>
+  <div class="card">
+    <h3 class="h3">La carrera no se corre solo con la mentalidad</h3>
+    <p>Puedes tener la mejor mentalidad y el mejor entrenamiento. Pero si llegas sin dormir, con zapatillas nuevas que te sacan ampollas y sin agua… no terminas la carrera.</p>
+    <p>En tu sustentación es igual: un mal descanso o un USB que no abre pueden opacar todo lo que preparaste. <span class="say">¿Ves?</span> El equipo también se prepara.</p>
+  </div>
+
+  <div class="sec-h" id="a-elementos"><span class="num">1</span><h3 class="h3">Los 6 elementos de tu equipo</h3></div>
+  <div class="card" id="elements"></div>
+
+  <div class="card aha" style="margin-top:26px"><span class="tag">Momento ajá</span>
+    <p class="quote" style="margin-top:6px">La última semana se entrena menos.</p>
+    <div class="cmp" id="cmp">
+      <div><div class="lab"><span>Lo que solemos hacer</span><span class="muted">estudiar hasta la madrugada</span></div><div class="bars a"><i data-h="30"></i><i data-h="38"></i><i data-h="45"></i><i data-h="55"></i><i data-h="68"></i><i data-h="84"></i><i data-h="100"></i></div></div>
+      <div><div class="lab"><span>Lo que hace un maratonista</span><span class="muted">entrenar cada vez menos</span></div><div class="bars b"><i data-h="100"></i><i data-h="88"></i><i data-h="74"></i><i data-h="60"></i><i data-h="46"></i><i data-h="34"></i><i data-h="22"></i></div>
+      <div class="days7"><span>7 días</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1 día</span></div></div>
+    </div>
+    <p style="margin-bottom:0">El que estudia hasta la madrugada llega agotado. El maratonista baja la carga y llega fresco. Tú también: la última semana <b>repasas y practicas</b>, no estudias cosas nuevas.</p>
+  </div>
+
+  <div class="sec-h" id="a-respira"><span class="num">2</span><h3 class="h3">Respiración 4 y 6</h3></div>
+  <div class="card">
+    <p style="margin-top:0">Inhala 4 segundos, exhala 6. Exhalar más largo le dice a tu cuerpo «todo está bien». Tres veces bastan.</p>
+    <div class="breath"><div class="c" id="b-c"></div><div class="lbl" id="b-l">Listo</div></div>
+    <button class="btn w" id="b-go">Empezar a respirar</button>
+  </div>
+
+  <div class="sec-h" id="a-mochila"><span class="num">3</span><h3 class="h3">Checklist de tu mochila</h3></div>
+  <div class="card" id="mochila"></div>
+
+  <div class="sec-h" id="a-h72"><span class="num">4</span><h3 class="h3">Tu plan de las últimas 72 horas</h3></div>
+  <div class="card"><div class="tl" id="h72"></div></div>
+  <div class="card"><h3 class="h3">¿Quieres ir más rápido?</h3><div id="nc-equipo"></div></div>
+  <button class="btn w" data-go="plan">Ver mi plan día por día →</button>
+</section>
+
+<!-- ============ 8. PLAN DÍA POR DÍA ============ -->
+<section class="screen" id="s-plan"></section>
+
+<!-- ============ 9. TE ACOMPAÑAMOS ============ -->
+<section class="screen" id="s-acomp"></section>
+
+<footer class="wa-foot">
+  <p class="quote" style="font-size:19px">¿Tienes alguna duda?</p>
+  <p class="muted" style="margin:4px 0 12px">Escríbeme y te cuento cómo podemos apoyarte ✨</p>
+  <a class="btn w" id="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg>Escríbeme por WhatsApp</a>
+</footer>
+</div>
+
+<nav class="nav" id="nav"><div class="in">
+  <button data-nav="ruta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>Mi ruta</button>
+  <button data-nav="mente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.3h6c0-1 .4-1.8 1-2.3A7 7 0 0 0 12 2z"/></svg>Mentalidad</button>
+  <button data-nav="entreno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg>Entreno</button>
+  <button data-nav="equipo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/><path d="M4 14h16"/></svg>Equipo</button>
+  <button data-nav="acomp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>Te acompañamos</button>
+</div></nav>
+
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal"><div class="card"><h3 class="h3">¿Empezar de nuevo?</h3><p>Se borran tus respuestas, tu avance y tus textos guardados en este navegador.</p><div class="row" style="justify-content:flex-end;flex-wrap:wrap;margin-top:10px"><button class="btn ghost sm" id="m-no">Mejor no</button><button class="btn sm" id="m-yes">Sí, empezar de nuevo</button></div></div></div>
+<div class="loading" id="loading"><div><div class="runner"></div><p class="quote">Armando tu Ruta SESE…</p><p class="muted">Un día a la vez, como en una maratón.</p></div></div>
+
+<script>
+{
+/* =========================================================
+   CONFIGURACIÓN · reemplaza estos marcadores por tus enlaces
+   ========================================================= */
+const CFG={
+  WHATSAPP_LINK:"https://wa.link/h29vge",  // botón «Escríbeme por WhatsApp» (al final de cada página)
+  WHATSAPP_NUMERO:"NUMERO_WHATSAPP",   // opcional: si pones el número, los botones de servicios abren WhatsApp con el mensaje ya escrito   // solo números con código de país, ej. 51987654321
+  FOTO_SANDRA:"",                       // ruta o URL de tu foto, ej. "sandra.jpg"
+  LINKS:{
+    nervios:"ENLACE_ELIMINA_NERVIOS",
+    diario:"ENLACE_DIARIO_SUSTENTACION",
+    estudiar:"ENLACE_COMO_ESTUDIAR_TESIS",
+    recordar:"ENLACE_TECNICAS_RECORDAR",
+    quedecir:"ENLACE_QUE_DECIR",
+    cien:"ENLACE_100_PREGUNTAS",
+    megapack:"ENLACE_MEGAPACK",
+    clara:"ENLACE_CLARA",
+    blanco:"ENLACE_QUEDARTE_EN_BLANCO",
+    tecnicas:"ENLACE_TECNICAS_ORATORIA",
+    oratoria10:"ENLACE_10_ESTRATEGIAS_ORATORIA",
+    planificador:"ENLACE_PLANIFICADOR",
+    reto7:"ENLACE_RETO_7_DIAS",
+    kit:"ENLACE_KIT_SUSTENTACION"
+  }
+};
+
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- estado ---------- */
+const KEY='rutaSESE_v1';
+const fresh=()=>({name:'',a:{q4:[]},date:'',start:'',finished:false,done:{},hoja:{},fr:{},moch:{},prac:{},stairs:{},screen:'welcome'});
+let S=fresh();
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&typeof x==='object')S={...fresh(),...x};}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- fechas ---------- */
+const d0=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+const today=()=>d0(new Date());
+const parse=s=>{const[y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const diff=(a,b)=>Math.round((d0(a)-d0(b))/864e5);
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fdate=d=>d.toLocaleDateString('es-PE',{weekday:'short',day:'numeric',month:'short'}).replace('.','');
+
+/* ---------- catálogo de herramientas y servicios ---------- */
+const TOOLS={
+  nervios:{n:'Elimina los nervios en tu sustentación',d:'Técnicas para llegar con calma y manejar los nervios el día de tu sustentación.',k:'guia'},
+  diario:{n:'Diario de una sustentación exitosa',d:'Vive tu sustentación antes de vivirla: casos completos, de inicio a fin.',k:'guia'},
+  estudiar:{n:'Cómo estudiar y entender tu tesis para tu sustentación',d:'Un método para comprender tu tesis por partes, sin abrumarte.',k:'guia'},
+  recordar:{n:'Las mejores técnicas para recordar tu tesis',d:'Para que lo que estudias se quede contigo el día que lo necesitas.',k:'guia'},
+  quedecir:{n:'Qué decir en tu sustentación',d:'Modelos de inicio y la estructura completa de tu presentación.',k:'guia'},
+  cien:{n:'100 preguntas populares en la sustentación y cómo responderlas',d:'Las preguntas que más hace el jurado y cómo responderlas.',k:'guia'},
+  megapack:{n:'Megapack Sustentación Exitosa',d:'4 guías para prepararte para lo que te pueden preguntar.',k:'guia'},
+  clara:{n:'CLARA, tu entrenadora interactiva',d:'Modo Estudio para aprender a responder y Modo Simulacro para practicar como el día real.',k:'app'},
+  blanco:{n:'Cómo evitar quedarte en blanco en tu sustentación',d:'Qué hacer antes y en el momento para que tu mente responda.',k:'guia'},
+  tecnicas:{n:'Las mejores técnicas de oratoria para lucirte en tu sustentación',d:'Voz, pausas y postura para exponer con seguridad.',k:'guia'},
+  oratoria10:{n:'10 estrategias de oratoria para tu sustentación',d:'Cómo exponer con seguridad y lucirte frente al jurado.',k:'guia'},
+  planificador:{n:'Planificador para una sustentación exitosa',d:'Organiza tus días y tu rato fijo de práctica.',k:'guia'},
+  reto7:{n:'Reto 7 días para una sustentación exitosa',d:'Una semana guiada, un reto por día.',k:'guia'},
+  kit:{n:'Kit de Sustentación Exitosa',d:'Todas las guías juntas: mentalidad, preguntas, oratoria y plan.',k:'guia'},
+  sesion:{n:'Sesión personalizada',d:'Revisamos contigo tu tesis y lo que más te preocupa.',k:'svc',msg:'quiero una sesión personalizada'},
+  guion:{n:'Guion personalizado',d:'Tu inicio, tu estructura y tu cierre, escritos sobre tu tesis.',k:'svc',msg:'quiero mi guion personalizado'},
+  balotario:{n:'Balotario personalizado',d:'15 preguntas con sus respuestas, sobre tu propia tesis.',k:'svc',msg:'quiero mi balotario personalizado'},
+  simulacro:{n:'Sesión personalizada con simulacro',d:'Practicas como el día real y te damos ideas para mejorar.',k:'svc',msg:'quiero una sesión personalizada con simulacro'},
+  diapos:{n:'Diapositivas personalizadas',d:'Tus diapositivas listas: claras, con una idea por lámina.',k:'svc',msg:'quiero mis diapositivas personalizadas'},
+  integral:{n:'Preparación integral',d:'Sesión personalizada, balotario, guion y diapositivas: todo en uno.',k:'svc',msg:'quiero la preparación integral'}
+};
+const NEEDS={
+  nervios:{l:'Nervios y miedo al jurado',tools:['nervios','diario'],svc:'sesion',st:'m'},
+  entender:{l:'«No entiendo bien mi tesis»',tools:['estudiar','recordar'],svc:'sesion',st:'m'},
+  decir:{l:'Qué decir: inicio, cierre y estructura',tools:['quedecir'],svc:'guion',st:'e'},
+  preguntas:{l:'Las preguntas del jurado',tools:['cien','megapack','clara'],svc:'balotario',st:'e'},
+  blanco:{l:'Quedarte en blanco',tools:['blanco','clara'],svc:'simulacro',st:'e'},
+  oratoria:{l:'Exponer con seguridad',tools:['tecnicas','oratoria10'],svc:'sesion',st:'e'},
+  diapos:{l:'Tus diapositivas',tools:[],svc:'diapos',st:'e',rules:true},
+  tiempo:{l:'Tiempo y plan diario',tools:['planificador','reto7'],svc:null,st:'q'}
+};
+const wa=msg=>/^\d+$/.test(CFG.WHATSAPP_NUMERO)?`https://wa.me/${CFG.WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`:CFG.WHATSAPP_LINK;
+const linkFor=id=>{const t=TOOLS[id];return t.k==='svc'?wa(`Hola, vengo de la Ruta SESE y ${t.msg} ✨`):(CFG.LINKS[id]||'ENLACE_'+id.toUpperCase())};
+const btnTxt=id=>TOOLS[id].k==='app'?'Abrir CLARA':TOOLS[id].k==='svc'?'Escríbenos':'Ver guía';
+
+/* ---------- diagnóstico ---------- */
+const Q=[
+  {k:'q1',t:'¿Cuánto falta para tu sustentación?',s:'Así sé qué ruta te toca.',date:true,o:[['mas30','Más de 30 días o aún sin fecha'],['15a30','15 a 30 días'],['7a14','7 a 14 días'],['menos7','Menos de 7 días']]},
+  {k:'q2',t:'¿Qué tan bien entiendes tu tesis?',s:'Sin juicio: aquí nadie te califica.',o:[['puedo','Puedo explicarla de principio a fin'],['algunas','Entiendo algunas partes'],['pierdo','Me pierdo en la metodología o los resultados']]},
+  {k:'q3',t:'¿Qué es lo que más te preocupa?',s:'Elige la que más te pesa hoy.',o:[['blanco','Quedarme en blanco'],['preguntas','Las preguntas del jurado'],['decir','No saber qué decir ni cómo exponer'],['nervios','Los nervios'],['tiempo','No me alcanza el tiempo']]},
+  {k:'q4',t:'¿Qué tienes listo?',s:'Marca todo lo que ya tengas.',multi:true,o:[['diapos','Diapositivas'],['guion','Guion de inicio y cierre'],['banco','Banco de preguntas'],['ensayo','Ensayo general'],['nada','Nada aún']]},
+  {k:'q5',t:'¿Cómo hiciste tu tesis?',s:'Esto me ayuda a hablarte mejor.',o:[['sola','Sola o solo'],['asesoria','Con asesoría'],['equipo','Con un equipo de apoyo']]}
+];
+let qi=0;
+
+/* ---------- tareas ---------- */
+const PARTS=['planteamiento','marco teórico','metodología','resultados','conclusiones'];
+const TU={planteamiento:'tu planteamiento','marco teórico':'tu marco teórico','metodología':'tu metodología',resultados:'tus resultados',conclusiones:'tus conclusiones'};
+const L={
+  hoja:{t:'Completa tu Hoja ganadora: 3 logros y «Mi tesis trata de…»',m:15,s:'m',go:'mente/hoja',need:'nervios'},
+  rato:{t:'Elige tu rato fijo de cada día y agéndalo',m:5,s:'q',go:'equipo/elementos',need:'tiempo'},
+  creencia:{t:'Lee las 3 creencias y elige la que vas a cambiar',m:10,s:'m',go:'mente/creencias',need:'nervios'},
+  resp:{t:'Respira 4 y 6, tres veces, antes de practicar',m:5,s:'q',go:'equipo/respira',need:'nervios'},
+  frases:{t:'Escribe tu tesis en 3 frases',m:20,s:'e',go:'entreno/frases',need:'decir'},
+  diapos:{t:'Arma tus diapositivas: una idea por lámina',m:45,s:'e',go:'entreno/diapos',need:'diapos',f:'diapos'},
+  diaposRev:{t:'Revisa tus diapositivas: menos texto, una idea por lámina',m:25,s:'e',go:'entreno/diapos',need:'diapos',f:'diapos'},
+  inicio:{t:'Escribe tu inicio en 3 frases y dilo en voz alta',m:20,s:'e',go:'entreno/inicio',need:'decir',f:'guion'},
+  cierre:{t:'Escribe tu cierre en 3 frases y dilo en voz alta',m:20,s:'e',go:'entreno/inicio',need:'decir',f:'guion'},
+  inicioCierre:{t:'Escribe tu inicio y tu cierre en 3 frases cada uno',m:30,s:'e',go:'entreno/inicio',need:'decir',f:'guion'},
+  practica:{t:'Practica en voz alta tus preguntas del jurado: todas, no solo una',m:15,s:'e',go:'entreno/practica',need:'preguntas'},
+  inesperada:{t:'Entrena la pregunta inesperada: pausa, repítela y responde',m:15,s:'e',go:'entreno/inesperada',need:'blanco'},
+  ensayo:{t:'Ensayo general de pie, con el tiempo exacto',m:45,s:'e',go:'entreno/ensayo',need:'blanco',f:'ensayo'},
+  oratoria:{t:'Grábate diciendo tu inicio y escúchate: ritmo, pausas y mirada',m:15,s:'e',go:'entreno/ensayo',need:'oratoria'},
+  apoyo:{t:'Pide a alguien que te escuche ensayar y te haga preguntas',m:5,s:'q',go:'equipo/elementos'},
+  tecno:{t:'Conoce la sala o prueba cámara, micrófono y plataforma',m:15,s:'q',go:'equipo/mochila'},
+  estudiaPreg:{t:'Estudia con preguntas: elige una parte y explícala sin mirar',m:25,s:'e',go:'entreno/base',need:'entender'},
+  repaso:{t:'Repasa tu tesis por partes: ¿qué viste, qué hiciste y qué encontraste?',m:25,s:'m',go:'entreno/base',need:'entender'}
+};
+const ent=p=>({t:`Entiende ${TU[p]}: hazte 3 preguntas y respóndelas sin mirar`,m:25,s:'m',go:'entreno/base',need:'entender'});
+const ban=p=>({t:`Arma tus preguntas sobre ${TU[p]} y practícalas en voz alta`,m:25,s:'e',go:'entreno/practica',need:'preguntas',f:'banco'});
+const H72=[
+  {k:'h3',l:'3 días antes',items:[['Ensayo general completo, de pie y con la ropa que usarás',45,'e'],['Arma tu mochila con el checklist',10,'q'],['Duerme de 7 a 8 horas',0,'q']]},
+  {k:'h2',l:'2 días antes',items:[['Practica completo tu banco de preguntas en voz alta',20,'e'],['Ajusta tus diapositivas: corrige, no agregues nada nuevo',15,'e'],['Confirma hora y lugar; si es virtual, prueba la plataforma',10,'q']]},
+  {k:'h1',l:'El día antes',items:[['Repaso ligero: tesis en 3 frases, inicio, cierre y una vuelta a tu banco',20,'e'],['Lee tu Hoja ganadora y deja lista tu ropa y tu mochila',10,'m'],['Comida ligera y conocida, y a dormir temprano',0,'q']]},
+  {k:'hm',l:'La mañana del día',items:[['Desayuno ligero y conocido; agua y poco café',0,'q'],['Lee tu Hoja ganadora',5,'m'],['Repasa solo tu ficha de bolsillo',10,'e'],['Sal con tiempo para llegar 30 minutos antes',0,'q']]},
+  {k:'h30',l:'30 minutos antes',items:[['Respira 4 y 6, tres veces',3,'q'],['Revisa que tus diapositivas abran bien',5,'q'],['Toma agua y di tu inicio en voz baja',5,'e'],['Recuérdalo: nadie conoce tu tesis mejor que tú',0,'m']]}
+];
+const STEP={m:['Mentalidad','pill'],e:['Entrenamiento','pill'],q:['Equipo','pill g']};
+const ROUTES={maraton:{n:'Ruta Maratón',f:'Construir la base con calma'},media:{n:'Ruta Media maratón',f:'Base y recta final a la vez'},'10k':{n:'Ruta 10K',f:'Priorizar lo que más pesa ante el jurado'},sprint:{n:'Ruta Sprint',f:'Lo esencial, sin agotarte'}};
+
+function spread(D,ms,fill){
+  const days=Array.from({length:D},()=>[]);if(!D)return days;
+  ms.forEach((m,k)=>days[Math.floor(k*D/ms.length)].push(...[].concat(m)));
+  let f=0;days.forEach(d=>{if(!d.length&&fill.length)d.push(fill[f++%fill.length])});
+  return days;
+}
+const T=x=>typeof x==='string'?{...L[x]}:{...x};
+
+function buildDays(route,planN,a){
+  const und=a.q2!=='puedo'||a.q5==='equipo';
+  const hN=Math.min(3,planN), B=planN-hN;
+  let body=[], extra=[];
+  if(route==='sprint'){
+    const sets=[['hoja','frases'].concat(und?['repaso']:[]),['inicioCierre','diaposRev'],['inesperada','ensayo']];
+    if(B>=3)body=sets;else if(B===2)body=[sets[0],sets[1]];else if(B===1)body=[['hoja','frases','inicioCierre']];else extra=['frases','inicioCierre'];
+  }else{
+    let ph;
+    if(route==='maraton')ph=[[.25,[['hoja','rato'],['creencia','resp'],...PARTS.map(ent)],['estudiaPreg']],[.4,['frases',...PARTS.map(ban),'diapos','diaposRev'],['estudiaPreg','inesperada']],[0,['inicio','cierre','oratoria','ensayo','inesperada','apoyo','tecno','ensayo'],['inesperada','oratoria']]];
+    else if(route==='media')ph=[[.22,[['hoja','rato'],'frases','diapos','creencia',...(und?PARTS.map(ent):[])],['estudiaPreg']],[.3,[...PARTS.map(ban),'inicio','cierre'],['inesperada']],[0,['ensayo','inesperada','oratoria','apoyo','tecno','diaposRev','ensayo'],['inesperada','estudiaPreg']]];
+    else ph=[[.25,[['hoja','frases'],'inicioCierre',...(und?['repaso']:[])],['estudiaPreg']],[.4,PARTS.map(ban),['inesperada']],[0,['ensayo','inesperada','diaposRev','tecno','apoyo'],['inesperada']]];
+    let s0=Math.max(1,Math.round(B*ph[0][0]),Math.ceil(ph[0][1].length/2)),s1=Math.max(1,Math.round(B*ph[1][0]),Math.ceil(ph[1][1].length/2)),s2=B-s0-s1;
+    while(s2<1&&(s0>1||s1>1)){if(s1>1)s1--;else s0--;s2++}
+    if(B<3){s0=B;s1=0;s2=0}
+    body=[...spread(s0,ph[0][1],ph[0][2]),...spread(s1,ph[1][1],ph[1][2]),...spread(Math.max(0,s2),ph[2][1],ph[2][2])];
+  }
+  const q4=a.q4||[];let ensMarked=false;
+  const mk=(spec,id)=>{const t=T(spec);t.id=id;if(t.f&&q4.includes(t.f)){if(t.f!=='ensayo'||!ensMarked){t.pre=true;if(t.f==='ensayo')ensMarked=true}}return t};
+  const days=body.map((core,i)=>{const n=i+1;const tasks=core.map((c,j)=>mk(c,`d${n}-${j}`));tasks.push(mk('practica',`d${n}-p`));return{n,tasks,step:tasks[0].s}});
+  H72.slice(3-hN,3).forEach((h,j)=>{const n=B+j+1;let tasks=h.items.map((it,i)=>({t:it[0],m:it[1],s:it[2],id:`${h.k}-${i}`}));
+    if(j===0&&extra.length)tasks=[...extra.map((x,i)=>mk(x,`x-${i}`)),...tasks];
+    days.push({n,tasks,step:tasks[0].s,label:h.l})});
+  const dday={n:'D',label:'Tu día',tasks:[...H72[3].items.map((it,i)=>({t:it[0],m:it[1],s:it[2],id:`hm-${i}`,grp:H72[3].l})),...H72[4].items.map((it,i)=>({t:it[0],m:it[1],s:it[2],id:`h30-${i}`,grp:H72[4].l}))],step:'q'};
+  return {days,dday};
+}
+
+let R=null;
+function compute(){
+  const a=S.a,hasDate=!!S.date,td=today();
+  let N=hasDate?diff(parse(S.date),td):null,route;
+  if(hasDate)route=N>30?'maraton':N>=15?'media':N>=7?'10k':'sprint';
+  else route={mas30:'maraton','15a30':'media','7a14':'10k',menos7:'sprint'}[a.q1]||'maraton';
+  const DEF={maraton:30,media:21,'10k':10,sprint:5};
+  const planN=hasDate?Math.min(Math.max(N,0),90):DEF[route];
+  const lt14=hasDate?N<14:(route==='10k'||route==='sprint');
+  const lt7=hasDate?N<7:route==='sprint';
+  const q4=a.q4||[];const nada=!q4.length||q4.includes('nada');
+  const svcFirst=(lt14&&a.q2==='pierdo')||(lt7&&nada);
+  const {days,dday}=buildDays(route,planN,a);
+  // día de hoy
+  let idx;
+  if(hasDate)idx=planN-N+1;else{const st=S.start?parse(S.start):td;idx=diff(td,st)+1}
+  idx=Math.max(1,Math.min(idx,Math.max(1,days.length)));
+  const dateOf=n=>hasDate&&typeof n==='number'?add(parse(S.date),-(planN-n+1)):null;
+  // recomendación principal
+  const RW={
+    blanco:{id:'blanco',need:'blanco',why:'Te preocupa quedarte en blanco. Esta guía te enseña qué hacer antes y en el momento para que tu mente responda.'},
+    preguntas:{id:'cien',need:'preguntas',why:'Te preocupan las preguntas del jurado. Aquí tienes las que más se repiten y cómo responderlas.'},
+    decir:{id:'quedecir',need:'decir',why:'No sabes qué decir ni cómo empezar. Esta guía te da modelos de inicio y la estructura de tu presentación.'},
+    nervios:{id:'nervios',need:'nervios',why:'Los nervios son lo que más te pesa. Esta guía te ayuda a llegar con calma y a manejarlos el día.'},
+    tiempo:lt14?{id:'kit',need:'tiempo',why:'Tienes poco tiempo y mucho por hacer. El kit completo te ahorra buscar por partes.'}:{id:'planificador',need:'tiempo',why:'Sientes que no te alcanza el tiempo. El planificador te ayuda a repartir tu práctica en ratos cortos.'}
+  };
+  let rec;
+  if(lt7&&nada)rec={id:'integral',need:null,why:'Te quedan pocos días y aún no tienes nada listo. Con la preparación integral armamos contigo lo esencial, sin que te agotes.'};
+  else if(lt14&&a.q2==='pierdo')rec={id:'sesion',need:'entender',why:'Te quedan menos de dos semanas y la metodología o los resultados aún te confunden. En una sesión personalizada lo vemos sobre tu propia tesis.'};
+  else rec=RW[a.q3]||RW.preguntas;
+  // prioridades
+  const P=[];
+  if(a.q2&&a.q2!=='puedo'||a.q5==='equipo')P.push(['Entender tu tesis por partes','Comprende, no memorices: si la entiendes, la puedes explicar.','entreno/base']);
+  const P3={blanco:['Entrenar la pregunta inesperada','Pausa, repítela con tus palabras y responde desde tu estudio.','entreno/inesperada'],preguntas:['Practicar tu banco de preguntas cada día','En voz alta y completo, no una pregunta al día.','entreno/practica'],decir:['Tu inicio y tu cierre en 3 frases','Si arrancas y terminas firme, el medio fluye.','entreno/inicio'],nervios:['Tu mentalidad: hoja ganadora y respiración 4 y 6','Elige en qué te enfocas antes de cada práctica.','mente/hoja'],tiempo:['Un rato fijo cada día','15 minutos por 14 días son 3,5 horas de práctica.','equipo/elementos']};
+  if(P3[a.q3])P.push(P3[a.q3]);
+  if(!q4.includes('guion'))P.push(['Tu inicio y tu cierre en 3 frases','Si arrancas y terminas firme, el medio fluye.','entreno/inicio']);
+  if(!q4.includes('banco'))P.push(['Tu banco de preguntas por partes','Planteamiento, marco teórico, metodología, resultados y conclusiones.','entreno/practica']);
+  if(!q4.includes('diapos'))P.push(['Diapositivas con una idea por lámina','Frases cortas: quien explica eres tú.','entreno/diapos']);
+  if(!q4.includes('ensayo'))P.push(['Un ensayo general de pie','Con cronómetro y el tiempo exacto.','entreno/ensayo']);
+  P.push(['Tu tesis en 3 frases','Qué viste, qué hiciste y qué encontraste.','entreno/frases'],['Practicar en voz alta cada día','Responder es manejar; leer es ir de copiloto.','entreno/practica']);
+  const seen=new Set(),pri=P.filter(p=>!seen.has(p[0])&&seen.add(p[0])).slice(0,3);
+  const all=[...days.flatMap(d=>d.tasks),...dday.tasks];
+  R={route,N,hasDate,planN,days,dday,idx,dateOf,rec,pri,svcFirst,all,capped:hasDate&&N>90};
+  return R;
+}
+const isDone=t=>(t.id in S.done)?S.done[t.id]:!!t.pre;
+const pct=()=>{if(!R||!R.all.length)return 0;return R.all.filter(isDone).length/R.all.length};
+
+/* ---------- maratón (imagen central) ---------- */
+function roadSVG(){
+  return `<svg class="road" viewBox="0 0 340 178" role="img" aria-label="Camino de la maratón con 3 estaciones y meta">
+  <ellipse cx="70" cy="178" rx="120" ry="34" fill="#E8F5F3"/><ellipse cx="270" cy="182" rx="140" ry="40" fill="#dff0ec"/>
+  <circle cx="300" cy="34" r="20" fill="#FDEFD3"/>
+  <path class="rbase" d="M18 146 C 70 146 66 76 118 82 S 168 148 214 120 S 250 50 296 54 L 320 54" fill="none" stroke="#EED9AE" stroke-width="12" stroke-linecap="round"/>
+  <path class="rbase" d="M18 146 C 70 146 66 76 118 82 S 168 148 214 120 S 250 50 296 54 L 320 54" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round"/>
+  <path class="rprog" d="M18 146 C 70 146 66 76 118 82 S 168 148 214 120 S 250 50 296 54 L 320 54" fill="none" stroke="#1B9C9C" stroke-width="8" stroke-linecap="round"/>
+  <g class="sts"></g>
+  <line x1="320" y1="54" x2="320" y2="20" stroke="#16324F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M320 20 L 338 26 L 320 33 Z" fill="#F5A623"/>
+  <text x="320" y="72" text-anchor="middle">Meta</text>
+  <g class="rdot"><circle r="9" fill="#F5A623" stroke="#fff" stroke-width="3"/></g>
+  </svg>`;
+}
+function paintRoad(host,p){
+  const svg=host&&host.querySelector('svg.road');if(!svg)return;
+  const path=svg.querySelector('.rprog');let Lr;try{Lr=path.getTotalLength()}catch(e){return}
+  if(!Lr)return;
+  path.style.strokeDasharray=Lr;path.style.strokeDashoffset=Lr*(1-p);path.style.transition='stroke-dashoffset 1s ease';
+  const st=[[.2,'1','Mentalidad',-16],[.52,'2','Entrenamiento',24],[.8,'3','Equipo',-16]];
+  svg.querySelector('.sts').innerHTML=st.map(([f,n,l,dy])=>{const q=path.getPointAtLength(Lr*f);const on=p>=f;
+    return `<circle cx="${q.x}" cy="${q.y}" r="12" fill="${on?'#1B9C9C':'#fff'}" stroke="${on?'#fff':'#F5A623'}" stroke-width="3"/><text x="${q.x}" y="${q.y+4}" text-anchor="middle" style="fill:${on?'#fff':'#16324F'};font-size:12px">${n}</text><text x="${q.x}" y="${q.y+dy}" text-anchor="middle">${l}</text>`}).join('');
+  const r=path.getPointAtLength(Lr*Math.min(.995,Math.max(.002,p)));svg.querySelector(".rdot").setAttribute('transform',`translate(${r.x},${r.y})`);
+}
+
+/* ---------- utilidades de UI ---------- */
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+const ph=h=>/ENLACE_|NUMERO_WHATSAPP/.test(h||'');
+function toolRow(id,q){const t=TOOLS[id];return `<div class="nc-row"><div>${q?`<div class="nc-q">${q}</div>`:''}<b>${esc(t.n)}</b><p>${esc(t.d)}</p></div><a class="btn sm ${t.k==='svc'?'ghost':''}" href="${esc(linkFor(id))}" target="_blank" rel="noopener">${btnTxt(id)}</a></div>`}
+function needCards(keys,svcFirst){const seen=new Set();return keys.map(k=>{const sv=NEEDS[k]&&NEEDS[k].svc;const skip=sv&&seen.has(sv);if(sv)seen.add(sv);return needCard(k,svcFirst,skip)}).join('')}
+function needCard(k,svcFirst,noSvc){
+  const n=NEEDS[k];if(!n)return'';
+  let a='';
+  if(n.tools.length)a=toolRow(n.tools[0],'¿Quieres hacerlo más rápido?');
+  else if(n.rules)a=`<div class="nc-row"><div><div class="nc-q">Hazlo por tu cuenta</div><b>Reglas de la ruta</b><p>Una idea por lámina, frases cortas y títulos que digan la idea.</p></div><button class="btn sm" data-go="entreno/diapos">Ver reglas</button></div>`;
+  const b=n.svc&&!noSvc?toolRow(n.svc,'¿Prefieres que te acompañemos? Te ayudamos'):'';
+  return `<div class="nc">${svcFirst&&b?b+a:a+b}</div>`;
+}
+const taskHTML=t=>{const d=isDone(t);return `<div class="task ${d?'done':''}"><button class="chk ${d?'on':''}" data-t="${t.id}" role="checkbox" aria-checked="${d}" aria-label="Marcar tarea">${CHECK}</button><div class="tx"><b>${esc(t.t)}</b><div class="meta">${t.m?`<span>${t.m} min</span>`:''}${t.pre&&!(t.id in S.done)?'<span class="pill g" style="font-size:11px;padding:2px 8px">Ya lo tienes</span>':''}${t.go?`<button data-go="${t.go}">Ir al ejercicio</button>`:''}</div></div></div>`};
+function dayHTML(d){
+  const isT=d.n===R.idx, dt=R.dateOf(d.n), mins=d.tasks.reduce((s,t)=>s+(t.m||0),0);
+  const done=d.tasks.every(isDone);const need=(d.tasks.find(t=>t.need&&t.id&&!t.id.endsWith('-p'))||d.tasks.find(t=>t.need)||{}).need;
+  const past=typeof d.n==='number'&&d.n<R.idx;
+  let body;
+  if(d.n==='D'){const g={};d.tasks.forEach(t=>{(g[t.grp]=g[t.grp]||[]).push(t)});body=Object.entries(g).map(([k,v])=>`<p class="clgroup">${esc(k)}</p>${v.map(taskHTML).join('')}`).join('')}
+  else body=d.tasks.map(taskHTML).join('');
+  return `<div class="card daycard ${isT?'today':''} ${past?'past':''}" id="day-${d.n}">
+   <div class="dh"><span class="num" style="${done?'background:#1B9C9C;color:#fff':''}">${done?'✓':d.n}</span><div style="flex:1"><b class="t" style="font-size:19px">${d.n==='D'?'Día D · tu sustentación':'Día '+d.n}${isT?' · hoy':''}</b><div class="muted">${dt?fdate(dt)+' · ':''}${d.label?esc(d.label)+' · ':''}${mins?`${mins} min aprox.`:'ligero'}</div></div><span class="${STEP[d.step][1]}">${STEP[d.step][0]}</span></div>
+   <div style="margin-top:6px">${body}</div>${need&&d.n!=='D'?needCard(need,R.svcFirst):''}</div>`;
+}
+
+/* ---------- pantallas dinámicas ---------- */
+function renderWelcome(){
+  $('#w-road').innerHTML=roadSVG();
+  $('#w-name').value=S.name||'';
+  if(CFG.FOTO_SANDRA)$('#avatar').innerHTML=`<img src="${esc(CFG.FOTO_SANDRA)}" alt="Sandra">`;
+  $('#w-btns').innerHTML=S.finished?`<button class="btn w" data-go="ruta">Continuar mi ruta</button><button class="btn w ghost" id="w-again">Hacer el diagnóstico otra vez</button>`:`<button class="btn w gold" id="w-start">Empezar mi ruta</button>`;
+}
+function renderDiag(){
+  const q=Q[qi],a=S.a,v=a[q.k];
+  let html=`<div class="top"><button class="btn link" id="d-back">← ${qi?'Atrás':'Inicio'}</button><span class="muted">Pregunta ${qi+1} de 5</span></div>
+  <div class="prog"><i style="width:${(qi+1)*20}%"></i></div>
+  <p class="kick" style="margin-top:20px">Diagnóstico</p><h2 class="h2">${q.t}</h2><p class="lead">${q.s}</p>`;
+  if(q.date){const N=S.date?diff(parse(S.date),today()):null;
+    html+=`<div class="card mint" style="margin-top:14px"><label class="f" for="d-date" style="margin-top:0">¿Ya tienes fecha? Escríbela <span class="muted">(opcional)</span></label><input type="date" id="d-date" value="${esc(S.date)}" min="${iso(today())}"><p class="muted" style="margin-bottom:0" id="d-datemsg">${N!=null?(N>0?`Faltan <b>${N} días</b>. Ahora elige tu opción o continúa.`:N===0?'¡Es hoy! Te preparo lo esencial.':''):'Con tu fecha pongo fecha a cada día de tu plan.'}</p></div>`}
+  html+=q.o.map(([k,l])=>{const sel=q.multi?(a.q4||[]).includes(k):v===k;return `<button class="opt ${q.multi?'multi':''} ${sel?'sel':''}" data-opt="${k}" aria-pressed="${sel}"><span class="dot"></span>${esc(l)}</button>`}).join('');
+  if(q.multi||(q.date&&S.date&&v)){const off=q.multi&&!(a.q4||[]).length;html+=`<button class="btn w" id="d-next" style="margin-top:8px;${off?'opacity:.5':''}" ${off?'disabled':''}>Continuar</button>`;}
+  $('#s-diag').innerHTML=html;
+}
+function renderRuta(){
+  compute();const r=R,rt=ROUTES[r.route],p=pct(),pc=Math.round(p*100);
+  const nm=S.name?esc(S.name)+', esta':'Esta';
+  let cd;
+  if(r.hasDate&&r.N<0)cd=`<div class="card mint"><b>Tu fecha ya pasó.</b> Si cambió, actualízala abajo y reacomodo tu ruta.</div>`;
+  else if(r.hasDate&&r.N===0)cd=`<div class="card navy" style="text-align:center"><p class="quote" style="color:#fff">¡Hoy es tu día!</p><p style="margin-bottom:0">Respira, lee tu Hoja ganadora y recuerda: nadie conoce tu tesis mejor que tú.</p></div>`;
+  else cd='';
+  const tday=r.days.find(d=>d.n===r.idx);
+  const rc=TOOLS[r.rec.id];
+  $('#s-ruta').innerHTML=`<div class="hero"><span class="blob b1"></span>
+   <div class="top"><span class="tl-l"><button class="home" data-nav="welcome" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Inicio</button><span class="logo"><i></i>Ruta SESE</span></span><span class="pill g">Método SESE</span></div>
+   <p class="kick" style="margin-top:10px">Tu Ruta SESE</p>
+   <h1 class="h1">${nm} es tu ruta</h1>
+   <div class="row" style="flex-wrap:wrap;gap:8px;margin-top:10px"><span class="pill n">${rt.n}</span><span class="pill">${rt.f}</span></div>
+   ${cd}
+   <div style="margin:10px -6px 0" id="r-road">${roadSVG()}</div>
+   <div class="ministat">
+     <div>${r.hasDate&&r.N>=0?`<b>${r.N}</b><span>${r.N===1?'día':'días'} para tu sustentación</span>`:`<b style="font-size:19px;line-height:1.15">Sin fecha aún</b><span>Sustentación exitosa desde el día 1</span>`}</div>
+     <div><b>${pc}%</b><span>de tu ruta completada</span></div>
+   </div>
+   <div class="bar" style="margin-top:10px"><i style="width:${pc}%"></i></div>
+  </div>
+  ${!r.hasDate?`<div class="card mint"><b>Aún sin fecha: ¡tu mejor ventaja!</b><p style="margin-bottom:0">Te asigné la Ruta Maratón de ${r.planN} días. Prepararte desde antes es lo que más ayuda: cuando llegue tu fecha, solo vas a afinar.</p></div>`:''}
+  ${r.capped?`<div class="card mint">Tu plan cubre los últimos 90 días antes de tu fecha. Mientras tanto, practica en voz alta un rato cada día.</div>`:''}
+  <div class="card"><h3 class="h3">Tus 3 prioridades</h3>${r.pri.map((x,i)=>`<div class="row task" style="${i?'':'border:0'}"><span class="num">${i+1}</span><div style="flex:1"><b>${esc(x[0])}</b><p class="muted" style="margin:2px 0 0">${esc(x[1])}</p></div><button class="btn link" data-go="${x[2]}" aria-label="Ir">Ir →</button></div>`).join('')}</div>
+  <div class="card aha" style="margin-top:24px"><span class="tag">Tu recomendación principal</span>
+   <p style="margin-top:8px">${esc(r.rec.why)}</p>
+   <div class="nc" style="background:#fff">${toolRow(r.rec.id,rc.k==='svc'?'Te acompañamos':'Para hacerlo más rápido')}${r.rec.need&&rc.k!=='svc'&&NEEDS[r.rec.need].svc?toolRow(NEEDS[r.rec.need].svc,'¿Prefieres que te acompañemos? Te ayudamos'):''}</div>
+   <p class="muted" style="margin-bottom:0">Todo lo de tu ruta lo puedes hacer por tu cuenta. Esto es solo si quieres ir más rápido.</p>
+  </div>
+  ${tday?`<p class="kick" style="margin-top:24px">Hoy te toca</p>${dayHTML(tday)}`:''}
+  <div class="stack" style="margin-top:14px"><button class="btn w" data-go="plan">Ver mi plan día por día</button><button class="btn w ghost" data-go="metodo">Conoce el Método SESE</button></div>
+  <div class="card" style="margin-top:22px"><label class="f" for="r-date" style="margin-top:0">${S.date?'Fecha de tu sustentación':'¿Ya tienes fecha? Agrégala y reacomodo tu ruta'}</label><input type="date" id="r-date" value="${esc(S.date)}"><div class="row" style="margin-top:8px;flex-wrap:wrap">${S.date?'<button class="btn link" id="r-nodate">Quitar fecha</button>':''}</div></div>
+  <p style="text-align:center"><button class="btn link" id="reset">Empezar de nuevo</button></p>`;
+  paintRoad($('#r-road'),p);
+}
+function renderPlan(){
+  compute();const r=R,rt=ROUTES[r.route],pc=Math.round(pct()*100);
+  $('#s-plan').innerHTML=`<div class="top"><span class="tl-l"><button class="home" data-nav="welcome" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Inicio</button><span class="logo"><i></i>Ruta SESE</span></span><button class="btn link" data-go="ruta">← Mi ruta</button></div>
+  <p class="kick">Mi plan día por día</p><h2 class="h2">${rt.n}</h2>
+  <p class="lead">${rt.f}. Cada día: 2 o 3 tareas y la práctica en voz alta. Marca lo que vas haciendo.</p>
+  <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><b>Tu avance</b><b class="t" style="font-size:24px;color:var(--tqd)">${pc}%</b></div><div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div>
+  <div id="p-road" style="margin:8px -6px 0">${roadSVG()}</div></div>
+  ${!r.hasDate?`<div class="card mint"><b>Sustentación exitosa desde el día 1.</b> Aún no tienes fecha, así que tu plan va por número de día. Cuando la tengas, agrégala en «Mi ruta» y le pongo fecha a cada día.</div>`:''}
+  ${r.days.map(dayHTML).join('')}${dayHTML(r.dday)}
+  <div class="card navy" style="text-align:center"><p class="quote" style="color:#fff">Y en la meta…</p><p style="margin-bottom:0">Llegas con tu mentalidad en orden, entrenada o entrenado y con tu equipo listo. Eso es asegurar una sustentación exitosa.</p></div>`;
+  paintRoad($('#p-road'),pct());
+}
+function renderAcomp(){
+  compute();
+  const grp=[['Mentalidad','m'],['Entrenamiento','e'],['Equipo','q']];
+  $('#s-acomp').innerHTML=`<div class="top"><span class="tl-l"><button class="home" data-nav="welcome" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Inicio</button><span class="logo"><i></i>Ruta SESE</span></span></div>
+  <p class="kick">Te acompañamos</p><h2 class="h2">¿Cómo podemos apoyarte?</h2>
+  <p class="lead">Cada tarea de tu ruta la puedes hacer por tu cuenta. Si quieres ir más rápido o con nosotros a tu lado, aquí está todo, ordenado por paso.</p>
+  ${(()=>{const seen=new Set();return grp.map(([g,k])=>{return `<div class="sec-h"><span class="${STEP[k][1]}">${g}</span></div>${Object.entries(NEEDS).filter(([,n])=>n.st===k).map(([nk,n])=>{const showSvc=n.svc&&!seen.has(n.svc);if(n.svc)seen.add(n.svc);return `<div class="card"><h3 class="h3">${esc(n.l)}</h3>
+    ${n.tools.length?`<p class="nc-q" style="margin:4px 0 0">Por tu cuenta</p>`+n.tools.map(id=>`<div class="tool"><b>${esc(TOOLS[id].n)}</b><p>${esc(TOOLS[id].d)}</p><a class="btn sm" href="${esc(linkFor(id))}" target="_blank" rel="noopener">${btnTxt(id)}</a></div>`).join(''):(n.rules?`<p class="nc-q" style="margin:4px 0 0">Por tu cuenta</p><div class="tool"><b>Reglas de la ruta</b><p>Una idea por lámina, frases cortas y títulos que digan la idea.</p><button class="btn sm" data-go="entreno/diapos">Ver reglas</button></div>`:'')}
+    ${showSvc?`<div class="nc" style="margin-top:6px">${toolRow(n.svc,'Con acompañamiento')}</div>`:''}</div>`}).join('')}`}).join('')})()}
+  <div class="card aha" style="margin-top:28px"><span class="tag">La opción completa</span>
+   <h3 class="h3" style="margin-top:8px">Preparación integral</h3>
+   <p>Sesión personalizada, balotario, guion y diapositivas, todo sobre tu propia tesis. Para cuando tienes poco tiempo y mucho por hacer, o quieres llegar con todo resuelto.</p>
+   <a class="btn w gold" href="${esc(linkFor('integral'))}" target="_blank" rel="noopener">Quiero la preparación integral</a>
+   <div class="nc" style="background:#fff;margin-top:14px">${toolRow('kit','Si prefieres hacerlo por tu cuenta')}</div>
+  </div>`;
+}
+function renderMetodo(){
+  compute();
+  $('#m-road').innerHTML=roadSVG();
+  const stp=k=>{const ts=R.all.filter(t=>t.s===k);return ts.length?Math.round(ts.filter(isDone).length/ts.length*100):0};
+  const st=[['mente','1','Mentalidad','En lo que te enfocas, se expande','m','#E8F5F3','#127373'],['entreno','2','El entrenamiento','Maneja, no seas copiloto','e','#FDEFD3','#7a4f00'],['equipo','3','El equipo','Todo lo que llevas y cuidas','q','#16324F','#fff']];
+  $('#m-stations').innerHTML=st.map(s=>`<button class="card station" data-go="${s[0]}"><span class="si" style="background:${s[5]};color:${s[6]}">${s[1]}</span><span style="flex:1"><b class="t" style="font-size:19px">${s[2]}</b><span class="muted" style="display:block">${s[3]}</span><span class="bar" style="display:block;margin-top:6px;height:8px"><i style="width:${stp(s[4])}%"></i></span></span><span style="color:var(--tq);font-weight:900">→</span></button>`).join('');
+  paintRoad($('#m-road'),pct());
+}
+function renderMente(){
+  const q5={sola:'La hiciste tú, de punta a punta. Nadie la conoce mejor que tú: ahora toca entrenar cómo lo dices.',asesoria:'Tuviste guía, pero las decisiones de tu tesis fueron tuyas. Conoces el porqué de cada parte: ahora toca decirlo con tus palabras.',equipo:'Tuviste apoyo, y está bien. Ahora toca hacerla tuya: entender cada parte tan bien que puedas explicarla con tus palabras. Para eso es esta ruta.'};
+  $('#q5msg').textContent=q5[S.a.q5]||'Escríbelo y léelo antes de cada práctica: te recuerda que ya recorriste casi toda la carrera.';
+  $$('[data-hoja]').forEach(i=>{i.value=S.hoja[i.dataset.hoja]||''});
+  hojaOut();
+  const steps=['Elegiste tu tema','Armaste tu problema','Buscaste tus antecedentes','Diseñaste tu metodología','Recolectaste tus datos','Analizaste tus resultados','Levantaste observaciones'];
+  $('#stairs').innerHTML=steps.map((s,i)=>`<button class="stair ${S.stairs[i]?'on':''}" data-stair="${i}" style="margin-left:${i*4}%"><span class="ck">${S.stairs[i]?'✓':''}</span>${s}</button>`).join('')+`<div class="stair top" style="margin-left:28%"><span class="ck">★</span>Sustentar</div>`;
+  $('#stairs-msg').style.display=steps.every((_,i)=>S.stairs[i])?'block':'none';
+  const B=[['«Tengo que saberlo todo»','El jurado no espera una enciclopedia. Espera que entiendas tu investigación: por qué la hiciste, cómo la hiciste y qué encontraste. Y si te preguntan algo que no estudiaste, lo dices con calma: «esa parte no la abordé porque mi investigación se centró en…».'],['«El jurado está para hacerme fallar»','El jurado está para comprobar que la tesis es tuya y que la entiendes. Sí, a veces hace preguntas inesperadas para ver cómo piensas bajo presión. No es para que no apruebes: es para ver cómo razonas. Y eso se entrena.'],['«Si me equivoco, todo se acaba»','Una respuesta que no salió perfecta no decide tu sustentación: el jurado mira el conjunto. Si te equivocas, haz una pausa y precisa: «permítame corregir…». Corregir con calma también habla bien de ti.']];
+  $('#beliefs').innerHTML=B.map(b=>`<button class="belief"><div class="bq"><span>${b[0]}</span><span aria-hidden="true">+</span></div><div class="ba"><b style="color:var(--tqd)">Lo que en realidad pasa:</b> ${b[1]}</div></button>`).join('');
+  compute();
+  $('#nc-mente').innerHTML=needCards(['entender','nervios'],R.svcFirst);
+}
+function hojaOut(){
+  const h=S.hoja,ls=[h.l1,h.l2,h.l3].filter(x=>x&&x.trim());
+  $('#hoja-out').innerHTML=`<p class="kick" style="color:#9fe0da">Mi hoja ganadora</p>
+   ${ls.length||h.trata?`${ls.length?`<p style="margin:6px 0 4px;font-weight:800">Ya logré:</p><ul class="clist">${ls.map(l=>`<li>${esc(l)}</li>`).join('')}</ul>`:''}${h.trata?`<p style="margin-bottom:0"><b>Mi tesis trata de</b> ${esc(h.trata.replace(/^…|^\.\.\./,''))}</p>`:''}<p class="muted" style="color:#c9dce6;margin-bottom:0">Léela antes de cada práctica.</p>`:'<p style="margin-bottom:0;color:#c9dce6">Aquí aparecerá tu hoja cuando la escribas. La vas a leer antes de cada práctica y la mañana de tu sustentación.</p>'}`;
+}
+function renderEntreno(){
+  $$('[data-fr]').forEach(i=>{i.value=S.fr[i.dataset.fr]||''});frOut();
+  renderPractice();
+  compute();
+  $('#nc-entreno').innerHTML=needCards(['decir','preguntas','blanco','oratoria','diapos'],R.svcFirst);
+}
+function frOut(){
+  const f=S.fr,ok=f.p&&f.h&&f.e;
+  $('#fr-out').innerHTML=ok?`<div class="model" style="margin-top:14px;background:var(--gl)"><div class="ml" style="color:#7a4f00">Así suena tu tesis</div>«${esc([f.p,f.h,f.e].map(s=>s.trim()).join(' '))}»</div><div class="row" style="margin-top:8px;flex-wrap:wrap"><button class="btn sm ghost" id="fr-copy">Copiar</button><span class="muted" style="align-self:center">Ahora dila en voz alta, sin leer.</span></div>`:'<p class="muted" style="margin-bottom:0">Cuando completes las 3, aquí verás tu tesis en un solo párrafo.</p>';
+}
+
+/* ---------- practicar en voz alta ---------- */
+const BANK={
+  'planteamiento':[['¿Por qué eligió este tema?','Cuenta qué viste en la realidad que te hizo pensar «aquí hay un problema».'],['¿Cuál es el problema de su investigación?','Dilo en una frase: qué pasa, con quién y dónde.'],['¿Cuál es el aporte de su estudio?','Piensa a quién le sirve lo que encontraste y para qué.']],
+  'marco teórico':[['¿Qué teoría sustenta su investigación?','Nombra la teoría y di en una frase por qué explica tu tema.'],['¿Qué antecedente fue el más importante para su estudio?','Elige uno, di qué encontró y cómo se conecta con tu tesis.'],['¿Cómo define su variable o categoría principal?','Usa la definición de tu marco teórico, dicha con tus palabras.']],
+  'metodología':[['¿Por qué eligió ese diseño de investigación?','Conéctalo con tu problema: qué querías saber y por qué ese diseño te lo permitía.'],['¿Cómo seleccionó su muestra o a sus participantes?','Explica el tipo de muestreo y el criterio que usaste.'],['¿Cómo comprobó que su instrumento era válido y confiable?','Validez: juicio de expertos (y V de Aiken, si la usaste). Confiabilidad: por ejemplo, el alfa de Cronbach.']],
+  'resultados':[['¿Cuál es su resultado principal?','Empieza por lo más importante que encontraste, en una frase.'],['¿Cómo interpreta ese resultado?','Di qué significa en la realidad que estudiaste, no solo el número.'],['¿Sus resultados coinciden con sus antecedentes?','Menciona uno que coincide y, si hay, uno que no, y por qué.']],
+  'conclusiones':[['¿Cuál es su conclusión más importante?','Debe responder a tu objetivo general.'],['¿Qué limitaciones tuvo su investigación?','Con calma y con honestidad: nombra una y cómo la manejaste.'],['¿Qué recomienda a futuras investigaciones?','Propón algo que tu estudio no abarcó y que valdría la pena investigar.']]
+};
+let pPart='todas',pList=[],pI=0,pSec=60,pRun=null;
+function buildList(){pList=pPart==='todas'?PARTS.flatMap(p=>BANK[p].map(q=>[p,...q])):BANK[pPart].map(q=>[pPart,...q]);pI=0}
+function renderPractice(){
+  if(!pList.length)buildList();
+  $('#p-parts').innerHTML=['todas',...PARTS].map(p=>`<button class="chip ${p===pPart?'on':''}" data-part="${p}">${p==='todas'?'Todas':p[0].toUpperCase()+p.slice(1)}</button>`).join('');
+  const q=pList[pI];
+  $('#p-part').textContent=`${q[0][0].toUpperCase()+q[0].slice(1)} · ${pI+1} de ${pList.length}`;
+  $('#p-q').textContent=q[1];
+  $('#p-hintbox').hidden=true;$('#p-hintbox').innerHTML=`<b>Pista:</b> ${esc(q[2])}`;
+  const c=S.prac[iso(today())]||0;
+  $('#p-count').innerHTML=c?`Hoy respondiste <b>${c}</b> ${c===1?'pregunta':'preguntas'} en voz alta. ¡Así se maneja!`:'Responde en voz alta, como si el jurado estuviera frente a ti.';
+  stopTimer(true);
+}
+function drawTimer(){const r=$('#p-ring');r.style.strokeDashoffset=326.7*(1-pSec/60);$('#p-t').textContent=`${Math.floor(pSec/60)}:${String(pSec%60).padStart(2,'0')}`}
+function stopTimer(reset){clearInterval(pRun);pRun=null;if(reset)pSec=60;drawTimer();$('#p-start').textContent=reset?'Empezar':'Seguir'}
+function startTimer(){if(pRun){stopTimer(false);$('#p-start').textContent='Seguir';return}
+  if(pSec<=0)pSec=60;$('#p-start').textContent='Pausa';
+  pRun=setInterval(()=>{pSec--;drawTimer();if(pSec<=0){clearInterval(pRun);pRun=null;$('#p-start').textContent='Otra vez';toast('¡Tiempo! Si respondiste en un minuto, vas muy bien. Sigue con la siguiente.')}},1000)}
+function nextQ(){const k=iso(today());S.prac[k]=(S.prac[k]||0)+1;save();pI=(pI+1)%pList.length;if(pI===0)toast('¡Vuelta completa al banco! Así se practica: completo y en voz alta ✨');renderPractice()}
+
+/* ---------- equipo ---------- */
+const EL=[
+  ['Tiempo','<path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/>','<p>Un rato fijo cada día, a la misma hora. <b>15 minutos por 14 días son 3,5 horas de práctica.</b> Poquito, pero todos los días, gana.</p>'],
+  ['Energía','<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>','<ul><li>Duerme de 7 a 8 horas.</li><li>El día antes, solo repaso ligero.</li><li>Comida ligera y conocida.</li><li>Agua y poco café.</li><li>Respiración 4 y 6.</li></ul>'],
+  ['Imagen','<path d="M20 7l-4-3-4 2-4-2-4 3 2 4 2-1v10h8V10l2 1z"/>','<p>Ropa formal o semiformal, sobria y cómoda. Y <b>probada en el ensayo general</b>: nada de estrenar ese día.</p>'],
+  ['Materiales','<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/>','<ul><li>Ficha de bolsillo con tus ideas clave.</li><li>Diapositivas en la laptop, en un USB y en tu correo.</li><li>Tu tesis y los documentos que te pidan.</li><li>Agua y cargador.</li></ul>'],
+  ['Lugar y tecnología','<path d="M3 5h18v11H3z"/><path d="M8 21h8M12 16v5"/>','<p>Conoce la sala antes o llega 30 minutos antes. Si es virtual: prueba cámara, micrófono y plataforma, y ten un plan B (otro equipo o los datos del celular).</p>'],
+  ['Apoyo','<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>','<p>Alguien que te escuche ensayar y te haga preguntas. Si se lo explicas a quien no sabe de tu tema y lo entiende, <b>ya lo dominas</b>.</p>']
+];
+const MOCH=[['Materiales',['Ficha de bolsillo con tus ideas clave','Diapositivas en la laptop','Copia en USB','Copia en tu correo','Tu tesis (impresa o digital)','Documentos que te pidan','Agua','Cargador']],['Imagen',['Ropa formal o semiformal, sobria y cómoda','Ropa probada en el ensayo general','Zapatos ya usados, no nuevos']],['Lugar y tecnología',['Conoces la sala o llegarás 30 minutos antes','Si es virtual: cámara probada','Si es virtual: micrófono probado','Si es virtual: plataforma probada','Plan B listo (otro equipo o datos del celular)']]];
+function renderEquipo(){
+  $('#elements').innerHTML=EL.map((e,i)=>`<div class="acc ${i===0?'open':''}"><button aria-expanded="${i===0}"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${e[1]}</svg></span><b>${e[0]}</b><span class="pl">+</span></button><div class="body">${e[2]}</div></div>`).join('');
+  let k=0;$('#mochila').innerHTML=MOCH.map(([g,items])=>`<p class="clgroup">${g}</p>${items.map(it=>{const id='mo'+(k++);return `<label class="cl"><input type="checkbox" data-mo="${id}" ${S.moch[id]?'checked':''}><span class="bx">${CHECK}</span><span>${esc(it)}</span></label>`}).join('')}`).join('');
+  $('#h72').innerHTML=H72.map(h=>`<div class="st"><h4>${h.l}</h4>${h.items.map((it,i)=>{const t={id:`${h.k}-${i}`,t:it[0],m:it[1]};return taskHTML(t)}).join('')}</div>`).join('');
+  compute();
+  $('#nc-equipo').innerHTML=needCard('tiempo',R.svcFirst)+`<div class="nc">${toolRow('kit','Poco tiempo y mucho por hacer')}${toolRow('integral','¿Prefieres que te acompañemos? Te ayudamos')}</div>`;
+  const io=window.IntersectionObserver?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('#cmp i').forEach(i=>i.style.height=i.dataset.h+'%');io.disconnect()}}),{threshold:.3}):null;
+  if(io)io.observe($('#cmp'));setTimeout(()=>$$('#cmp i').forEach(i=>i.style.height=i.dataset.h+'%'),io?2500:0);
+}
+let bRun=false;
+function breathe(){
+  if(bRun)return;bRun=true;const c=$('#b-c'),l=$('#b-l'),b=$('#b-go');b.disabled=true;b.style.opacity=.6;let n=0;
+  const cyc=()=>{if(n>=3){l.textContent='Bien hecho';c.style.transform='scale(1)';bRun=false;b.disabled=false;b.style.opacity=1;b.textContent='Respirar otra vez';return}
+    n++;c.style.transitionDuration='4s';c.style.transform='scale(1.9)';l.textContent=`Inhala · ${n}/3`;
+    setTimeout(()=>{c.style.transitionDuration='6s';c.style.transform='scale(1)';l.textContent='Exhala…';setTimeout(cyc,6000)},4000)};
+  cyc();
+}
+
+/* ---------- navegación ---------- */
+const NAVMAP={ruta:'ruta',plan:'ruta',metodo:'ruta',mente:'mente',entreno:'entreno',equipo:'equipo',acomp:'acomp'};
+const RENDER={welcome:renderWelcome,diag:renderDiag,ruta:renderRuta,plan:renderPlan,acomp:renderAcomp,metodo:renderMetodo,mente:renderMente,entreno:renderEntreno,equipo:renderEquipo};
+function show(scr,anchor){
+  if(!S.finished&&!['welcome','diag'].includes(scr))scr='welcome';
+  if(scr!=='entreno')stopTimer(false);
+  S.screen=scr;save();
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+scr));
+  RENDER[scr]&&RENDER[scr]();
+  const inApp=!['welcome','diag'].includes(scr);
+  $('#nav').classList.toggle('show',inApp);
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===NAVMAP[scr]));
+  if(scr==='welcome')paintRoad($('#w-road'),.06);
+  const tgt=anchor?$('#a-'+anchor):(scr==='plan'?$('#day-'+(R&&R.idx)):null);
+  requestAnimationFrame(()=>{if(tgt)tgt.scrollIntoView({behavior:'smooth',block:'start'});else window.scrollTo(0,0)});
+}
+const go=s=>{const[a,b]=String(s).split('/');show(a,b)};
+
+function toggleTask(id){
+  compute();const t=R.all.find(x=>x.id===id)||{id};
+  const before=pct();S.done[id]=!isDone(t);save();
+  const after=pct();
+  if(S.done[id]){
+    const d=[...R.days,R.dday].find(d=>d.tasks.some(x=>x.id===id));
+    const msgs=['Así se entrena una maratón: un día a la vez ✨','Cada práctica en voz alta cuenta ✨','Vas construyendo tu sustentación exitosa ✨','Manejando, no de copiloto ✨'];
+    if(d&&d.tasks.every(isDone))toast(`¡${d.n==='D'?'Lo lograste':'Día '+d.n+' completo'}! ${msgs[(typeof d.n==='number'?d.n:0)%msgs.length]}`);
+    else for(const m of [.25,.5,.75,1])if(before<m&&after>=m){toast(m===1?'¡Llegaste a la meta de tu ruta! ✨':`¡Ya vas ${m*100}% de tu ruta! Sigue así ✨`);break}
+  }
+  RENDER[S.screen]&&RENDER[S.screen]();
+}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href]');
+  if(a&&ph(a.getAttribute('href'))){e.preventDefault();const m=(a.getAttribute('href').match(/ENLACE_[A-Z0-9_]+|NUMERO_WHATSAPP/)||[''])[0];toast(`Enlace por definir: ${m}`);return}
+  const g=e.target.closest('[data-go]');if(g){e.preventDefault();go(g.dataset.go);return}
+  const n=e.target.closest('[data-nav]');if(n){show(n.dataset.nav);return}
+  const t=e.target.closest('[data-t]');if(t){toggleTask(t.dataset.t);return}
+  const o=e.target.closest('[data-opt]');if(o){
+    const q=Q[qi],k=o.dataset.opt;
+    if(q.multi){let s=new Set(S.a.q4||[]);if(k==='nada'){s=s.has('nada')?new Set():new Set(['nada'])}else{s.delete('nada');s.has(k)?s.delete(k):s.add(k)}S.a.q4=[...s];save();renderDiag()}
+    else{S.a[q.k]=k;save();renderDiag();setTimeout(nextStep,260)}
+    return}
+  if(e.target.closest('#d-next')){nextStep();return}
+  if(e.target.closest('#d-back')){if(qi===0)show('welcome');else{qi--;renderDiag()}return}
+  if(e.target.closest('#w-start')||e.target.closest('#w-again')){S.name=$('#w-name').value.trim();qi=0;save();show('diag');return}
+  if(e.target.closest('#reset')){$('#modal').classList.add('on');return}
+  if(e.target.closest('#m-no')){$('#modal').classList.remove('on');return}
+  if(e.target.closest('#m-yes')){S=fresh();save();$('#modal').classList.remove('on');qi=0;pList=[];show('welcome');return}
+  if(e.target.closest('#r-nodate')){S.date='';save();renderRuta();toast('Listo, tu ruta va por número de día');return}
+  if(e.target.closest('#chain-btn')){const c=$('#chain'),pos=c.classList.contains('neg');c.className='chain '+(pos?'pos':'neg');
+    const v=pos?['«Conozco mi tesis y me preparé»','Calma','Respondes con orden']:['«Me voy a quedar en blanco»','Nervios','Te bloqueas'];$$('[data-c]').forEach((s,i)=>s.textContent=v[i]);
+    $('#chain-btn').textContent=pos?'Ver el pensamiento anterior':'Cambia el pensamiento';if(pos)toast('¿Ves? Cambió solo el primer eslabón, y cambió todo.');return}
+  const st=e.target.closest('[data-stair]');if(st){const i=st.dataset.stair;S.stairs[i]=!S.stairs[i];save();renderMente();return}
+  if(e.target.closest('[data-who]')){$$('[data-who]').forEach(b=>b.classList.toggle('on',b===e.target.closest('[data-who]')));$('#who-ans').style.display='block';return}
+  const bl=e.target.closest('.belief');if(bl){bl.classList.toggle('open');return}
+  const tb=e.target.closest('[data-tab]');if(tb){$$('[data-tab]').forEach(b=>b.classList.toggle('on',b===tb));$$('[data-pane]').forEach(p=>p.hidden=p.dataset.pane!==tb.dataset.tab);return}
+  const pp=e.target.closest('[data-part]');if(pp){pPart=pp.dataset.part;buildList();renderPractice();return}
+  if(e.target.closest('#p-start')){startTimer();return}
+  if(e.target.closest('#p-next')){nextQ();return}
+  if(e.target.closest('#p-hint')){const h=$('#p-hintbox');h.hidden=!h.hidden;return}
+  if(e.target.closest('#b-go')){breathe();return}
+  if(e.target.closest('#fr-copy')){const f=S.fr;const txt=[f.p,f.h,f.e].map(s=>s.trim()).join(' ');try{navigator.clipboard.writeText(txt).then(()=>toast('Copiado ✨'),()=>toast('No se pudo copiar; mantén presionado el texto'))}catch(err){toast('No se pudo copiar; mantén presionado el texto')}return}
+  const ac=e.target.closest('.acc>button');if(ac){const p=ac.parentElement;p.classList.toggle('open');ac.setAttribute('aria-expanded',p.classList.contains('open'));return}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.hoja){S.hoja[t.dataset.hoja]=t.value;save();hojaOut()}
+  else if(t.dataset.fr){S.fr[t.dataset.fr]=t.value;save();frOut()}
+  else if(t.id==='w-name'){S.name=t.value.trim();save()}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.mo){S.moch[t.dataset.mo]=t.checked;save();if($$('[data-mo]').every(x=>x.checked))toast('¡Mochila lista! Una preocupación menos ✨')}
+  else if(t.id==='d-date'){S.date=t.value;if(t.value){const N=diff(parse(t.value),today());S.a.q1=N>30?'mas30':N>=15?'15a30':N>=7?'7a14':'menos7'}save();renderDiag()}
+  else if(t.id==='r-date'){S.date=t.value;save();renderRuta();if(t.value)toast(`Listo: tu ruta ahora es la ${ROUTES[R.route].n} ✨`)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+function nextStep(){
+  if(qi<Q.length-1){qi++;renderDiag();window.scrollTo(0,0);return}
+  S.finished=true;if(!S.start)S.start=iso(today());save();
+  $('#loading').classList.add('on');setTimeout(()=>{$('#loading').classList.remove('on');show('ruta')},1500);
+}
+
+/* ---------- inicio ---------- */
+$('#wa').href=CFG.WHATSAPP_LINK;
+show(S.finished?(S.screen&&S.screen!=='diag'?S.screen:'ruta'):'welcome');
+}
+</script>
+</body>
+</html>
